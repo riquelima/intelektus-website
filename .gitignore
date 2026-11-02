@@ -32,3 +32,6 @@ dist-ssr
 .gemini/
 .hermes/
 .opencode/
+
+# jogo sincronizado no build
+public/jogo/

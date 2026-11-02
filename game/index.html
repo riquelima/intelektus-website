@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intelektus — Sistemas e Soluções</title>
+<meta name="description" content="A Intelektus constrói sistemas web, automações, aplicativos corporativos e soluções com IA sob medida. Descida em forma de jogo: atravesse as fases, colete skills, esmague bugs e chegue ao contato.">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Intelektus">
+
+<meta property="og:title" content="Intelektus — Sistemas e Soluções">
+<meta property="og:description" content="Sistemas sob medida, automações com IA e plataformas digitais. Uma descida em forma de jogo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Intelektus">
+<meta property="og:image" content="https://www.intelektus.com.br/jogo/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Intelektus — Sistemas e Soluções">
+<meta name="twitter:description" content="Sistemas sob medida, automações com IA e plataformas digitais. Uma descida em forma de jogo.">
+<meta name="twitter:image" content="https://www.intelektus.com.br/jogo/assets/og.png">
+
+<link rel="icon" type="image/png" href="assets/marca.png">
+<link rel="apple-touch-icon" href="assets/marca.png">
+<link rel="preconnect" href="https://www.intelektus.com.br">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CAMADA 3D · cenário, personagem, props e entidades.
+     Fica acima do conteúdo (z-index 40) e é transparente: o texto
+     da página continua legível, o personagem passa por cima dele.
+═══════════════════════════════════════════════════════════ -->
+<canvas id="cena3d" aria-hidden="true"></canvas>
+<canvas id="jogo" aria-hidden="true"></canvas>
+
+<!-- ─────────── NAV ─────────── -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="marca">
+    <img src="assets/marca.png" alt="" width="26" height="26">
+    <span>INTELEKTUS</span><i>.</i>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#perfil">Perfil</a>
+    <a href="#solucoes">Soluções</a>
+    <a href="#processo">Processo</a>
+    <a href="#stack">Stack</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#setores">Setores</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="btn btn-jogar" type="button" data-acao="jogar">
+    <span class="rotulo-jogar">▶ Jogar</span>
+  </button>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<main id="mundo">
+
+  <!-- ═══════════ FASE 00 · INÍCIO ═══════════ -->
+  <section class="fase fase-hero" id="inicio" data-fase="0" data-nome="Início">
+    <div class="hero">
+      <p class="kicker" data-plat>
+        <span class="ponto"></span> Sistemas e soluções sob medida
+      </p>
+
+      <h1 class="titulo" data-plat data-pouso data-letras aria-label="Intelektus">INTELEKTUS</h1>
+
+      <p class="lead" data-plat>
+        Transformamos processos manuais, planilhas caóticas e sistemas legados em
+        plataformas digitais rápidas, sob medida e prontas para escalar.
+      </p>
+
+      <div class="hero-acoes">
+        <button class="btn btn-primario" type="button" data-acao="jogar">
+          <span class="rotulo-jogar">▶ Jogar</span> <kbd>Enter</kbd>
+        </button>
+        <a class="btn btn-ghost" href="#solucoes">Ver soluções</a>
+        <a class="btn btn-ghost" href="https://api.whatsapp.com/send/?phone=557199088651&amp;text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20sistema.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <ul class="hero-stats" data-plat>
+        <li><b>500+</b><span>Empresas atendidas</span></li>
+        <li><b>7+</b><span>Anos de experiência</span></li>
+        <li><b>100%</b><span>Personalizado</span></li>
+        <li><b>24/7</b><span>Suporte ativo</span></li>
+      </ul>
+
+      <p class="hero-nota" data-plat>
+        Abaixo de cada fase existe um buraco. É por ele que você desce.
+        <span class="dica">← → anda · espaço pula · ↓ desce ou soca · P pausa</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 01 · PERFIL ═══════════ -->
+  <section class="fase fase-esq" id="perfil" data-fase="1" data-nome="Perfil">
+    <div class="col">
+      <p class="kicker">Perfil</p>
+      <h2 data-plat data-pouso data-letras>Engenharia de elite</h2>
+      <p class="txt">
+        Não entregamos template. Entregamos arquitetura, código limpo e um sistema
+        que a sua equipe entende e mantém. Do zero ao deploy, com sprints contínuos
+        e documentação que sobra.
+      </p>
+      <div class="cartoes">
+        <article class="cartao" data-plat data-bugs="1">
+          <h3>Nossa missão</h3>
+          <p>Tirar o operação manual do caminho crítico de quem cresce rápido — sem
+          quebrar o que já funciona e sem depender de fornecedor genérico.</p>
+        </article>
+        <article class="cartao" data-plat>
+          <h3>Como trabalhamos</h3>
+          <p>Diagnóstico antes de código. Escopo, arquitetura e cronograma escritos
+          antes da primeira linha. Você vê o que está sendo feito em cada sprint.</p>
+        </article>
+        <article class="cartao" data-plat>
+          <h3>O que fica</h3>
+          <p>Código seu, na sua conta, com a sua marca. Sem dependência de plataforma
+          fechada e sem mensalidade de licença por usuário.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 02 · SOLUÇÕES ═══════════ -->
+  <section class="fase fase-dir fase-faixa" id="solucoes" data-fase="2" data-nome="Soluções">
+    <div class="col">
+      <p class="kicker">Soluções</p>
+      <h2 data-plat data-pouso data-letras>O que a gente constrói</h2>
+      <p class="txt">
+        Doze frentes de produto que resolvem a mesma coisa por caminhos diferentes:
+        <b>tirar a operação manual da frente</b>.
+      </p>
+      <div class="grade grade-2">
+        <article class="cartao cartao-solucao" data-plat data-bits="3">
+          <span class="num">01</span>
+          <h3>Sistemas sob medida</h3>
+          <p>Do zero ao deploy com regras exclusivas do seu negócio, sem limitações de templates.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">02</span>
+          <h3>Robôs de atendimento IA</h3>
+          <p>Agentes conversacionais treinados nas regras do seu negócio que atendem no WhatsApp e qualificam leads.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">03</span>
+          <h3>Automações &amp; n8n</h3>
+          <p>Fluxos que conectam formulários, planilhas, bancos de dados e sistemas de pagamento.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">04</span>
+          <h3>Captura de leads &amp; funis</h3>
+          <p>Landing pages de alta performance projetadas para mobile, com carregamento em menos de 1 segundo.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">05</span>
+          <h3>Disparos no WhatsApp</h3>
+          <p>Mensagens personalizadas com proteção antibloqueio e relatórios de entrega em tempo real.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">06</span>
+          <h3>IA aplicada</h3>
+          <p>Agentes corporativos que analisam relatórios, extraem dados de documentos e geram insights automáticos.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">07</span>
+          <h3>Dashboards &amp; KPIs</h3>
+          <p>Centralize dados financeiros, vendas e desempenho operacional em painéis interativos.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">08</span>
+          <h3>Sistemas web &amp; SaaS</h3>
+          <p>Transforme sua ideia em uma plataforma SaaS moderna, com gestão de assinaturas e segurança nível bancário.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">09</span>
+          <h3>CRM personalizado</h3>
+          <p>Funil comercial adaptado ao seu ciclo de venda real, com histórico de conversas e controle de comissões.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">10</span>
+          <h3>Apps corporativos &amp; PWA</h3>
+          <p>Soluções móveis instaláveis sem burocracia de lojas, com suporte offline e notificações push.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">11</span>
+          <h3>Integrações &amp; APIs</h3>
+          <p>Integramos seu ERP, meios de pagamento e e-commerces para operarem 100% sincronizados.</p>
+        </article>
+        <article class="cartao cartao-solucao" data-plat>
+          <span class="num">12</span>
+          <h3>E-mail marketing &amp; réguas</h3>
+          <p>Onboarding, recuperação de inativos e pós-venda automatizados com dados reais do seu negócio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 03 · PROCESSO ═══════════ -->
+  <section class="fase fase-esq" id="processo" data-fase="3" data-nome="Processo">
+    <div class="col">
+      <p class="kicker">Processo</p>
+      <h2 data-plat data-pouso data-letras>Como a gente entrega</h2>
+      <p class="txt">
+        Seis etapas, sempre nesta ordem. Nenhuma delas é pulada — é o que separa
+        um sistema que dura de uma demo que quebra na primeira mudança.
+      </p>
+      <ol class="passos">
+        <li class="passo" data-plat data-cafe>
+          <span class="num">01</span>
+          <div>
+            <h3>Diagnóstico</h3>
+            <p>Entendemos seu negócio, mapeamos desafios e identificamos as maiores oportunidades de melhoria.</p>
+          </div>
+        </li>
+        <li class="passo" data-plat>
+          <span class="num">02</span>
+          <div>
+            <h3>Planejamento</h3>
+            <p>Documentamos processos, definimos escopo, arquitetura e cronograma detalhado do projeto.</p>
+          </div>
+        </li>
+        <li class="passo" data-plat data-glitch="1">
+          <span class="num">03</span>
+          <div>
+            <h3>Desenvolvimento</h3>
+            <p>Criamos sua solução com tecnologias modernas, código limpo e entregas em sprints contínuos.</p>
+          </div>
+        </li>
+        <li class="passo" data-plat>
+          <span class="num">04</span>
+          <div>
+            <h3>Testes rigorosos</h3>
+            <p>Validamos cada funcionalidade com testes rigorosos para garantir estabilidade e qualidade.</p>
+          </div>
+        </li>
+        <li class="passo" data-plat>
+          <span class="num">05</span>
+          <div>
+            <h3>Implantação</h3>
+            <p>Colocamos o sistema em produção com segurança, monitoramento e treinamento da sua equipe.</p>
+          </div>
+        </li>
+        <li class="passo" data-plat data-bugs="2">
+          <span class="num">06</span>
+          <div>
+            <h3>Suporte contínuo</h3>
+            <p>Evoluímos a solução junto com sua empresa — novas funcionalidades, melhorias e suporte dedicado.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 04 · STACK ═══════════ -->
+  <section class="fase fase-dir fase-faixa" id="stack" data-fase="4" data-nome="Stack">
+    <div class="col">
+      <p class="kicker">Stack</p>
+      <h2 data-plat data-pouso data-letras>Com o que a gente constrói</h2>
+      <p class="txt">
+        Escolha porque resolve, não porque é moda. Colete as skills enquanto desce —
+        são as mesmas que sustentam cada sistema que entregamos.
+      </p>
+      <div class="stack-grade">
+        <article class="stack-cartao stack-violeta" data-plat data-skill="TypeScript|JavaScript">
+          <h3>Linguagens</h3>
+          <ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li><li>JSON</li></ul>
+        </article>
+        <article class="stack-cartao stack-ciano" data-plat data-skill="React|Tailwind CSS|Vite">
+          <h3>Frontend</h3>
+          <ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Tailwind CSS</li><li>Vite</li></ul>
+        </article>
+        <article class="stack-cartao stack-magenta" data-plat data-skill="PostgreSQL|Supabase">
+          <h3>Banco de dados</h3>
+          <ul><li>PostgreSQL</li><li>Supabase</li><li>Redis</li><li>Prisma</li><li>Data Modeling</li></ul>
+        </article>
+        <article class="stack-cartao stack-ambar" data-plat data-skill="n8n|WhatsApp API">
+          <h3>Automação &amp; IA</h3>
+          <ul><li>n8n</li><li>OpenAI / GPT</li><li>Anthropic</li><li>WhatsApp API</li><li>Webhooks</li></ul>
+        </article>
+        <article class="stack-cartao stack-lima" data-plat data-skill="Cypress|E2E Testing">
+          <h3>Testes</h3>
+          <ul><li>Cypress</li><li>Selenium</li><li>Postman</li><li>E2E Testing</li><li>Jira</li></ul>
+        </article>
+        <article class="stack-cartao stack-ciano" data-plat data-skill="Docker|Vercel|CI/CD">
+          <h3>Infraestrutura</h3>
+          <ul><li>Docker</li><li>AWS</li><li>Vercel</li><li>GitHub Actions</li><li>CI/CD</li></ul>
+        </article>
+        <article class="stack-cartao stack-violeta" data-plat data-skill="REST APIs|GraphQL">
+          <h3>APIs &amp; integrações</h3>
+          <ul><li>REST APIs</li><li>GraphQL</li><li>Google Sheets API</li><li>Stripe</li><li>Billing Systems</li></ul>
+        </article>
+        <article class="stack-cartao stack-magenta" data-plat data-skill="Dashboards|KPI Development">
+          <h3>Dados &amp; observabilidade</h3>
+          <ul><li>Dashboards</li><li>KPI Development</li><li>Data Extraction</li><li>Log Analysis</li><li>SLA Monitoring</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 05 · PROJETOS ═══════════ -->
+  <section class="fase fase-esq" id="projetos" data-fase="5" data-nome="Projetos">
+    <div class="col">
+      <p class="kicker">Projetos</p>
+      <h2 data-plat data-pouso data-letras>Sistemas em produção</h2>
+      <p class="txt">
+        Cada troféu aqui embaixo é um sistema rodando com gente real usando.
+        O gameplay é o mesmo: quebrar é fácil, manter depois é o trabalho.
+      </p>
+      <div class="grade grade-2">
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Sandy's Pet Shop" data-bits="2">
+          <span class="tag">Sistemas</span>
+          <h3>Sandy's Pet Shop</h3>
+          <p>Plataforma de gestão e aplicativo white-label para o mercado pet: tabela de
+          preços dinâmica por peso, painel administrativo com faturamento em tempo real.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="MatchFlix">
+          <span class="tag">Mobile</span>
+          <h3>MatchFlix</h3>
+          <p>Plataforma inteligente de matchmaking com trending e streaming integrado
+          dentro do fluxo de descoberta.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Money Balance" data-bits="2">
+          <span class="tag">SaaS</span>
+          <h3>Money Balance</h3>
+          <p>Gestão financeira com dashboards instantâneos e conversa em linguagem
+          natural sobre os próprios dados.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="NeoEase">
+          <span class="tag">IA</span>
+          <h3>NeoEase</h3>
+          <p>Agentes autônomos que executam tarefas complexas e dashboards preditivos
+          antecipando tendências.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Edy Cão">
+          <span class="tag">Sistemas</span>
+          <h3>Edy Cão — Banho &amp; Tosa</h3>
+          <p>Agenda, precificação por porte e tipo de pelo, geolocalização para
+          serviço móvel e CRM com métricas de conversão.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Gourmet Go" data-bits="2">
+          <span class="tag">Mobile</span>
+          <h3>Gourmet Go</h3>
+          <p>Delivery de alta performance com rastreamento em tempo real e checkout
+          simplificado para derrubar abandono.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Quality Home">
+          <span class="tag">Sistemas</span>
+          <h3>Quality Home</h3>
+          <p>Portal imobiliário mobile-first com integração de mapas e navegação
+          entre venda e arrendamento.</p>
+        </article>
+        <article class="cartao cartao-projeto" data-plat data-trofeu="Carro de Linha Salinas">
+          <span class="tag">Mobile</span>
+          <h3>Carro de Linha Salinas</h3>
+          <p>Plataforma de caronas e mobilidade inteligente com geolocalização em
+          tempo real e estimativa de preço.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 06 · SETORES ═══════════ -->
+  <section class="fase fase-dir fase-faixa" id="setores" data-fase="6" data-nome="Setores">
+    <div class="col">
+      <p class="kicker">Setores</p>
+      <h2 data-plat data-pouso data-letras>Onde a gente já resolveu</h2>
+      <p class="txt">
+        O domínio muda, o método não. Do pet shop à indústria, o gargalo é sempre o
+        mesmo: gente refazendo no braço o que o sistema devia fazer.
+      </p>
+      <ul class="setores" data-plat>
+        <li>Pet Shops</li>
+        <li>Pizzarias</li>
+        <li>Restaurantes</li>
+        <li>Lanchonetes</li>
+        <li>Clínicas</li>
+        <li>Salões de Beleza</li>
+        <li>Estética Automotiva</li>
+        <li>Oficinas</li>
+        <li>Academias</li>
+        <li>Escritórios</li>
+        <li>Supermercados</li>
+        <li>Imobiliárias</li>
+        <li>Fotógrafos / Estúdios</li>
+        <li>Transportadoras</li>
+        <li>E-commerce</li>
+        <li>Indústrias</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 07 · DEPOIMENTOS ═══════════ -->
+  <section class="fase fase-esq" id="depoimentos" data-fase="7" data-nome="Depoimentos">
+    <div class="col">
+      <p class="kicker">Depoimentos</p>
+      <h2 data-plat data-pouso data-letras>Quem já usa</h2>
+      <div class="grade grade-2">
+        <article class="cartao citacao" data-plat>
+          <p>“A Intelektus criou um sistema de gestão que transformou completamente nossa
+          operação. Antes era tudo em papel e planilha, agora temos controle total em
+          tempo real. Vale cada centavo.”</p>
+          <footer><b>Roberto Almeida</b><span>Sócio, Apex Estética Automotiva</span></footer>
+        </article>
+        <article class="cartao citacao" data-plat>
+          <p>“O sistema de agendamento reduziu 80% das faltas com lembretes automáticos.
+          O robô no WhatsApp atende os clientes 24h e ainda agenda consultas sozinho.”</p>
+          <footer><b>Dra. Carla Moreira</b><span>Diretora, Clínica Saúde &amp; Bem-estar</span></footer>
+        </article>
+        <article class="cartao citacao" data-plat data-bits="2">
+          <p>“Precisávamos de um CRM personalizado para o nosso processo de vendas. A
+          Intelektus entregou exatamente o que precisávamos, no prazo e com suporte
+          impecável.”</p>
+          <footer><b>Dr. Paulo Ribeiro</b><span>CEO, Consultoria Integrada</span></footer>
+        </article>
+        <article class="cartao citacao" data-plat>
+          <p>“O sistema de pet shop que desenvolveram para a Sandy mudou tudo. Agendamento
+          online, lembretes automáticos, controle de estoque... zero ligações
+          desnecessárias!”</p>
+          <footer><b>Sandra Menezes</b><span>Proprietária, Sandy Pet Shop</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FASE 08 · CONTATO ═══════════ -->
+  <section class="fase fase-dir fase-final" id="contato" data-fase="8" data-nome="Contato">
+    <div class="col">
+      <p class="kicker">Contato</p>
+      <h2 data-plat data-pouso data-letras>Vamos construir</h2>
+      <p class="txt">
+        Conte o que hoje trava na operação. A gente devolve um diagnóstico — escopo,
+        prazo e o que dá pra automatizar primeiro — sem compromisso.
+      </p>
+      <div class="contato-grade" data-plat>
+        <a class="contato-item" href="https://api.whatsapp.com/send/?phone=557199088651&amp;text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20sistema.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">
+          <span class="rot">WhatsApp</span>
+          <b>(71) 9908-8651</b>
+          <i>Henrique</i>
+        </a>
+        <a class="contato-item" href="mailto:henrique.souza.lima@outlook.com">
+          <span class="rot">E-mail</span>
+          <b>henrique.souza.lima@outlook.com</b>
+          <i>Resposta em até 2 horas</i>
+        </a>
+        <a class="contato-item" href="https://www.instagram.com/intelektus.solucoes" target="_blank" rel="noopener noreferrer">
+          <span class="rot">Instagram</span>
+          <b>@intelektus.solucoes</b>
+          <i>Cases e bastidores</i>
+        </a>
+        <a class="contato-item" href="https://www.linkedin.com/in/limahenrique/" target="_blank" rel="noopener noreferrer">
+          <span class="rot">LinkedIn</span>
+          <b>Henrique Lima</b>
+          <i>Fundador</i>
+        </a>
+      </div>
+      <p class="rodape-linha" data-plat>
+        <span>Intelektus — Sistemas e Soluções</span>
+        <span>Feito com React, TypeScript e WebGL. Uma página que é um jogo.</span>
+      </p>
+
+      <p class="rodape-volta" data-plat>
+        Prefere o site tradicional? <a href="https://www.intelektus.com.br">Voltar ao site da Intelektus</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─────────── HUD ─────────── -->
+<div class="hud" id="hud">
+  <div class="hud-painel">
+    <div class="hud-linha">
+      <span class="hud-vidas" id="hudVidas"></span>
+      <span class="hud-crono" id="hudCrono">00:00</span>
+    </div>
+    <div class="hud-linha hud-linha-2">
+      <span class="hud-pontos" id="hudPontos">0</span>
+      <span class="hud-fase" id="hudFase">FASE 0</span>
+    </div>
+    <div class="hud-coletas">
+      <span class="coleta" id="hudBits"><i>◆</i> 0</span>
+      <span class="coleta" id="hudSkills"><i>⬡</i> 0</span>
+      <span class="coleta" id="hudTrofeus"><i>♛</i> 0</span>
+      <span class="coleta" id="hudBugs"><i>✦</i> 0</span>
+    </div>
+  </div>
+
+  <div class="hud-trilho" id="hudTrilho"><span class="hud-marca-trilho" id="hudMarca"></span></div>
+
+  <div class="hud-botoes">
+    <button class="btn-icone" id="btnSom" type="button" aria-pressed="false" aria-label="Som desligado">♪</button>
+    <button class="btn-icone" id="btnPausa" type="button" aria-label="Pausar">❚❚</button>
+  </div>
+
+  <div class="hud-banner" id="hudBanner"></div>
+  <div class="hud-dica" id="hudDica"></div>
+</div>
+
+<!-- ─────────── CONTROLES DE TOQUE ─────────── -->
+<div class="toque" id="toque" aria-hidden="true">
+  <div class="toque-lado">
+    <button type="button" data-tecla="esq" aria-label="Esquerda">◀</button>
+    <button type="button" data-tecla="dir" aria-label="Direita">▶</button>
+  </div>
+  <div class="toque-lado">
+    <button type="button" data-tecla="baixo" aria-label="Descer ou socar">▼</button>
+    <button type="button" data-tecla="pulo" class="grande" aria-label="Pular">▲</button>
+  </div>
+</div>
+
+<!-- ─────────── PAINEL (pausa / fim) ─────────── -->
+<div class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="painelTitulo" hidden>
+  <div class="painel-caixa" id="painelCaixa"></div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="vendor/three.min.js" defer></script>
+<script src="js/qualidade.js" defer></script>
+<script src="js/mundo.js" defer></script>
+<script src="js/som.js" defer></script>
+<script src="js/efeitos3d.js" defer></script>
+<script src="js/cena3d.js" defer></script>
+<script src="js/jogo.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

@@ -1,265 +1,185 @@
-
-import { useEffect, useRef, useState } from 'react';
-import { Linkedin } from 'lucide-react';
-import MaterialIcon from '@/components/ui/MaterialIcon';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { motion } from 'framer-motion';
+import { Linkedin, ShieldCheck, Users, Zap, Award, CheckCircle2 } from 'lucide-react';
 
 const stats = [
-  { value: '500+', label: 'Empresas atendidas',   color: '#6C63FF' },
-  { value: '7+',   label: 'Anos de experiência',   color: '#A855F7' },
-  { value: '100%', label: 'Personalizado',          color: '#FF3CAC' },
-  { value: '24/7', label: 'Suporte ativo',          color: '#10B981' },
+  { value: '500+', label: 'Empresas Atendidas', icon: <Users size={20} strokeWidth={1.75} />, color: '#00F5A0' },
+  { value: '7+', label: 'Anos de Engenharia', icon: <Award size={20} strokeWidth={1.75} />, color: '#7048E8' },
+  { value: '100%', label: 'Código Proprietário', icon: <Zap size={20} strokeWidth={1.75} />, color: '#FFB703' },
+  { value: '<2h', label: 'SLA de Resposta Direta', icon: <ShieldCheck size={20} strokeWidth={1.75} />, color: '#00D4FF' },
 ];
 
-/* Animated counter */
-const AnimatedStat = ({ value, label, color }: { value: string; label: string; color: string }) => {
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+};
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setVisible(true); },
-      { threshold: 0.5 }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="text-center py-4 sm:py-6 px-3 sm:px-4 rounded-2xl transition-all duration-700"
-      style={{
-        background: 'rgba(13,13,30,0.8)',
-        border: `1px solid ${visible ? color + '30' : 'rgba(108,99,255,0.1)'}`,
-        boxShadow: visible ? `0 0 30px ${color}15` : 'none',
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(20px)',
-      }}
-    >
-      <p
-        className="font-bold mb-1 text-2xl sm:text-4xl"
-        style={{
-          letterSpacing: '-0.03em',
-          background: `linear-gradient(135deg, ${color}, ${color}AA)`,
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        {value}
-      </p>
-      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-gray-400">
-        {label}
-      </p>
-    </div>
-  );
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring" as const, stiffness: 260, damping: 20 },
+  },
 };
 
 const AboutSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll('.reveal');
-            reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 120);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpotlightPos({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
-
   return (
-    <section
-      id="quem-somos"
-      ref={sectionRef}
-      className="py-10 sm:py-16 relative overflow-hidden"
-      style={{ background: 'transparent' }}
-    >
-      {/* Ambient glow */}
-      <div
-        className="absolute top-1/2 right-0 -translate-y-1/2 w-80 h-80 pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%)',
-          filter: 'blur(50px)',
-        }}
-      />
-      <div
-        className="absolute top-0 left-0 w-60 h-60 pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 70%)',
-          filter: 'blur(50px)',
-        }}
-      />
-      <div className="absolute inset-0 grid-lines opacity-15 pointer-events-none" />
+    <section id="quem-somos" className="relative border-t border-white/[0.06] bg-[#05060A] py-24 sm:py-32 overflow-hidden">
+      {/* Ambient Lighting */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-[20%] left-[-10%] h-[550px] w-[550px] rounded-full bg-[#7048E8]/[0.08] blur-[140px]" />
+        <div className="absolute bottom-[10%] right-[-10%] h-[500px] w-[500px] rounded-full bg-[#00F5A0]/[0.06] blur-[130px]" />
+      </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-5xl mx-auto">
-
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+        <div className="mx-auto max-w-5xl">
           {/* Header */}
-          <div className="text-center mb-8 sm:mb-12 reveal">
-            <div className="badge-chip mb-3 mx-auto inline-flex items-center gap-1.5">
-              <MaterialIcon name="info" size={13} color="#6C63FF" />
-              <span>Quem Somos</span>
-            </div>
-            <h2
-              className="font-bold text-2xl sm:text-4xl md:text-5xl mb-2.5 sm:mb-4 text-white"
-              style={{ letterSpacing: '-0.03em' }}
-            >
-              Uma{' '}
-              <span className="gradient-text">Software House</span>{' '}
-              feita para crescer com você
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ type: "spring" as const, stiffness: 260, damping: 20 }}
+            className="text-center mb-16"
+          >
+            <span className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5A0]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00F5A0] shadow-[0_0_8px_#00F5A0]" />
+              Engenharia Sênior & Transparência
+            </span>
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl mb-5 leading-tight">
+              Software House Focada em Retorno Real,{' '}
+              <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+                Sem Intermediários ou Burocracia
+              </span>
             </h2>
-          </div>
+            <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+              Você fala e alinha estratégias diretamente com os engenheiros que projetam sua arquitetura — garantindo precisão técnica, velocidade e custo justo.
+            </p>
+          </motion.div>
 
-          {/* Stats animados */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 sm:mb-14">
-            {stats.map((s, i) => (
-              <AnimatedStat key={i} value={s.value} label={s.label} color={s.color} />
+          {/* Stats Grid */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mb-16"
+          >
+            {stats.map((s) => (
+              <motion.div
+                key={s.label}
+                variants={itemVariants}
+                className="group rounded-2xl border border-white/[0.08] bg-[#0A0C16]/75 p-6 text-center backdrop-blur-xl transition-all duration-300 hover:border-white/[0.2] hover:bg-[#0E1224]/90 hover:-translate-y-1 shadow-lg"
+              >
+                <div 
+                  className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition-transform group-hover:scale-110"
+                  style={{ color: s.color }}
+                >
+                  {s.icon}
+                </div>
+                <p className="text-2xl sm:text-3xl font-black tracking-tight text-white font-mono">{s.value}</p>
+                <p className="mt-1 text-[11px] font-mono font-medium uppercase tracking-wider text-zinc-400">{s.label}</p>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          {/* Content grid */}
-          <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-14">
-
-            {/* Missão */}
-            <div className="card-glass rounded-2xl p-4 sm:p-7 flex flex-col gap-3.5 sm:gap-5 reveal">
-              <h3
-                className="font-bold text-xl"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Nossa missão
-              </h3>
-              <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                <p>
-                  A Intelektus nasceu para democratizar o acesso à tecnologia de ponta.
-                  Hoje somos uma{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>Software House completa</strong>{' '}
-                  — desenvolvemos sistemas web, automações, robôs de atendimento e soluções com
-                  inteligência artificial sob medida para pequenos e médios negócios.
-                </p>
-                <p>
-                  Acreditamos que tecnologia não precisa ser complicada nem cara.
-                  Por isso, entregamos soluções eficientes, escaláveis e com a cara do seu negócio —
-                  do primeiro diagnóstico ao suporte contínuo.
-                </p>
-                <p>
-                  Nosso compromisso:{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>
-                    fazer seu negócio crescer com tecnologia feita para você.
-                  </strong>
-                </p>
-              </div>
-            </div>
-
-            {/* Founder — com spotlight effect */}
-            <div
-              className="card-glass rounded-2xl p-7 flex flex-col gap-5 reveal relative overflow-hidden cursor-default"
-              onMouseMove={handleMouseMove}
+          {/* Content Grid */}
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Mission Card */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ type: "spring" as const, stiffness: 260, damping: 20 }}
+              className="rounded-3xl border border-white/[0.08] bg-[#0A0C16]/80 p-8 backdrop-blur-xl flex flex-col justify-between"
             >
-              {/* Spotlight dinâmico */}
-              <div
-                className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-                style={{
-                  background: `radial-gradient(300px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(108,99,255,0.08) 0%, transparent 60%)`,
-                }}
-              />
+              <div>
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00F5A0] mb-2 block">
+                  Filosofia de Engenharia
+                </span>
+                <h3 className="mb-4 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  Por que existimos?
+                </h3>
+                <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-400">
+                  <p>
+                    A Intelektus nasceu da insatisfação com soluções de prateleira caras, lentas e engessadas que obrigam empresas a mudarem seus processos para caber no software alheio.
+                  </p>
+                  <p>
+                    Nossa postura é simples: <strong className="text-white">o software deve se moldar cirurgicamente à sua operação</strong>. Desenvolvemos com código limpo, bancos relacionais robustos e arquitetura modular que suporta o crescimento do seu negócio por anos sem necessidade de refatoração.
+                  </p>
+                </div>
+              </div>
 
-              <h3
-                className="font-bold text-xl relative z-10"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Quem está por trás
-              </h3>
+              <div className="mt-8 pt-6 border-t border-white/[0.06] space-y-2">
+                {[
+                  'Zero mensalidades ou taxas ocultas por funcionário cadastrado',
+                  'Propriedade total do código-fonte e repositório no GitHub',
+                  'Integração nativa com IA sem intermediários frágeis'
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5 text-xs text-zinc-300">
+                    <CheckCircle2 size={14} className="text-[#00F5A0] flex-shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
-              {/* Perfil */}
-              <div className="flex items-center gap-4 relative z-10">
-                <Avatar className="w-16 h-16 flex-shrink-0" style={{ border: '2px solid rgba(108,99,255,0.4)' }}>
-                  <AvatarImage src="/profile.png" alt="Henrique Lima" />
-                  <AvatarFallback
-                    className="font-bold text-lg"
-                    style={{
-                      background: 'rgba(108,99,255,0.2)',
-                      color: '#A899FF',
-                    }}
-                  >
+            {/* Founder Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ type: "spring" as const, stiffness: 260, damping: 20 }}
+              className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0A0C16]/80 p-8 backdrop-blur-xl flex flex-col justify-between"
+            >
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#7048E8]/[0.08] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              
+              <div>
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#7048E8] mb-2 block">
+                  Liderança Técnica
+                </span>
+                <h3 className="mb-6 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  Quem lidera sua engenharia
+                </h3>
+                
+                <div className="mb-6 flex items-center gap-4">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#7048E8]/30 bg-gradient-to-br from-[#7048E8]/20 to-[#0A0C16] text-xl font-black text-white font-mono shadow-[0_0_20px_rgba(112,72,232,0.3)]">
                     HL
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <p
-                    className="font-bold"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    Henrique Lima
-                  </p>
-                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                    Fundador & Engenheiro de Software
-                  </p>
-                  <div className="flex gap-2 mt-2">
+                  </div>
+                  <div>
+                    <p className="font-bold text-lg text-white">Henrique Lima</p>
+                    <p className="text-xs text-zinc-400 font-mono">Fundador & Arquiteto de Software</p>
                     <a
                       href="https://www.linkedin.com/in/limahenrique/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200"
-                      style={{
-                        background: 'rgba(108,99,255,0.15)',
-                        border: '1px solid rgba(108,99,255,0.3)',
-                        color: '#A899FF',
-                      }}
+                      className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#00F5A0] transition-colors hover:text-[#00D488]"
                     >
-                      <Linkedin size={12} />
+                      <Linkedin size={13} strokeWidth={1.75} />
+                      Conectar no LinkedIn
                     </a>
                   </div>
                 </div>
-              </div>
 
-              <div className="space-y-3 text-sm leading-relaxed relative z-10" style={{ color: 'var(--text-secondary)' }}>
-                <p>
-                  +7 anos em tecnologia, qualidade de software e automação.
-                  Passou por{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>grandes multinacionais e projetos corporativos de alta escala</strong>.
-                </p>
-                <p>
-                  Especialista em transformar processos complexos em soluções simples, inteligentes e escaláveis.
-                  Fundou a Intelektus para levar tecnologia de ponta a pequenas e médias empresas.
+                <p className="mb-6 text-sm sm:text-base leading-relaxed text-zinc-400">
+                  +7 anos construindo sistemas corporativos de alta escala, arquiteturas de microsserviços, automações de QA e agentes autônomos de IA integrados a operações comerciais no Brasil e exterior.
                 </p>
               </div>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 relative z-10">
-                {['Engenharia de Software', 'QA & Automação', 'IA Aplicada', 'Sistemas Web'].map((tag) => (
+              <div className="flex flex-wrap gap-2 pt-6 border-t border-white/[0.06]">
+                {['Engenharia de Software', 'PostgreSQL & Supabase', 'Orquestração n8n', 'Agentes de IA & RAG', 'DevOps & Cloud'].map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs px-2.5 py-1 rounded-lg font-medium"
-                    style={{
-                      color: 'var(--text-muted)',
-                      background: 'rgba(13,13,30,0.8)',
-                      border: '1px solid rgba(108,99,255,0.15)',
-                    }}
+                    className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] font-mono text-zinc-400"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

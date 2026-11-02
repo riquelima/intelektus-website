@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { ExternalLink, Play, Pause, Volume2, VolumeX, Maximize2, X, ArrowRight, ChevronLeft, ChevronRight, Sparkles, Smartphone, CheckCircle2, Layers } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, Pause, Volume2, VolumeX, Maximize2, X, ArrowUpRight, ChevronLeft, ChevronRight, CheckCircle2, Smartphone, Sparkles, ArrowRight } from "lucide-react";
+
+const springTransition = { type: "spring" as const, stiffness: 260, damping: 20 };
 
 /* ═══════════════════════════════════
    PROJETOS ESTÁTICOS COM VÍDEO
@@ -210,6 +212,7 @@ const VideoPlayer = ({
     );
   }
 
+  // Hooks moved above conditional return to satisfy React rules
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -219,7 +222,7 @@ const VideoPlayer = ({
 
   useEffect(() => {
     const v = videoRef.current;
-    if (v) {
+    if (v && !isGif) {
       v.play()
         .then(() => setPlaying(true))
         .catch(() => {
@@ -456,11 +459,11 @@ const ProjectCard = ({
     <div
       className={`relative rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden cursor-pointer group snap-center shrink-0 w-[78vw] max-w-[270px] sm:w-[305px] aspect-[9/16] transition-all duration-500 border-4 sm:border-[5px] ${
         isActive 
-          ? 'scale-100 border-[#6C63FF]/60 shadow-[0_0_40px_rgba(108,99,255,0.35),0_20px_60px_rgba(0,0,0,0.8)]' 
+          ? 'scale-100 border-[#00F5A0]/80 shadow-[0_0_40px_rgba(0,245,160,0.35),0_20px_60px_rgba(0,0,0,0.8)]' 
           : 'scale-[0.96] border-white/10 opacity-80 hover:opacity-100 hover:scale-[0.98] shadow-2xl'
       }`}
       style={{
-        background: "#04040D",
+        background: "#05060A",
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -710,11 +713,11 @@ const ProjectModal = ({
                 href={`https://api.whatsapp.com/send/?phone=557199088651&text=Ol%C3%A1+Henrique%21+Gostei+muito+do+projeto+${encodeURIComponent(project.title)}+no+portf%C3%B3lio+e+quero+desenvolver+algo+similar.&type=phone_number&app_absent=0`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-glow w-full text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] shadow-xl"
+                className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] py-3.5 px-4 text-sm font-medium text-zinc-200 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white active:scale-[0.97]"
               >
-                <Sparkles size={16} className="text-yellow-300" />
-                Quero um projeto similar para minha empresa
-                <ArrowRight size={15} />
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+                <span>Quero um projeto similar</span>
+                <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-colors group-hover:text-white" strokeWidth={1.75} />
               </a>
             </div>
           </div>
@@ -802,41 +805,54 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} style={{ background: "var(--bg-surface)" }}>
+    <div ref={sectionRef} className="bg-[#05060A] border-t border-white/[0.06]">
       {/* Hero da seção */}
       <section
         id="projects"
-        className="pt-10 sm:pt-16 pb-4 sm:pb-6 relative overflow-hidden"
+        className="pt-16 sm:pt-24 pb-6 sm:pb-8 relative overflow-hidden"
       >
-        <div className="absolute inset-0 mesh-gradient pointer-events-none" />
         <div className="absolute inset-0 dot-grid opacity-15 pointer-events-none" />
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
           style={{
-            width: "600px", height: "300px",
-            background: "radial-gradient(ellipse, rgba(108,99,255,0.12) 0%, transparent 70%)",
-            filter: "blur(50px)",
+            width: "700px", height: "350px",
+            background: "radial-gradient(ellipse, rgba(112,72,232,0.12) 0%, transparent 70%)",
+            filter: "blur(60px)",
           }}
         />
 
-        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
-          <div className="badge-chip mb-3 sm:mb-4 mx-auto inline-flex reveal">
-            ✦ Demonstrações Reais em Vídeo
-          </div>
-          <h2
-            className="font-bold text-2xl sm:text-4xl md:text-5xl mb-2 sm:mb-3 reveal text-white"
-            style={{
-              letterSpacing: "-0.03em",
-            }}
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10 max-w-7xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={springTransition}
+            className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5A0]"
           >
-            Sistemas que{" "}
-            <span className="gradient-text">Transformam Empresas</span>
-          </h2>
-          <p
-            className="text-xs sm:text-base mb-6 max-w-xl mx-auto leading-relaxed reveal text-gray-300"
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] shadow-[0_0_8px_#00F5A0]" />
+            <span>Portfólio de Engenharia Real</span>
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ ...springTransition, delay: 0.08 }}
+            className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-5xl leading-tight"
           >
-            Projetos reais com interface interativa. Deslize para explorar e toque em qualquer card para ver a demonstração completa.
-          </p>
+            Engenharia em Ação:{' '}
+            <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+              Sistemas que Movem Negócios
+            </span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ ...springTransition, delay: 0.16 }}
+            className="mb-10 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-zinc-400 font-normal"
+          >
+            Projetos reais em produção com demonstração em vídeo. Deslize para explorar a arquitetura e toque para ver os detalhes técnicos.
+          </motion.p>
 
           {/* Barra de Filtros Mobile-First e Desktop */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 px-2 max-w-xl mx-auto reveal">
@@ -851,17 +867,17 @@ const ProjectsSection = () => {
                     setActiveIndex(0);
                     if (carouselRef.current) carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
                   }}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer flex-shrink-0 flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-all duration-200 cursor-pointer flex-shrink-0 flex items-center gap-1.5"
                   style={
                     isSelected
                       ? { 
-                          background: "linear-gradient(135deg, rgba(108,99,255,0.3) 0%, rgba(255,60,172,0.2) 100%)", 
-                          borderColor: "rgba(108,99,255,0.7)", 
+                          background: "linear-gradient(135deg, rgba(112,72,232,0.4) 0%, rgba(0,245,160,0.3) 100%)", 
+                          borderColor: "rgba(0,245,160,0.7)", 
                           color: "#FFFFFF",
-                          boxShadow: "0 0 20px rgba(108,99,255,0.25)"
+                          boxShadow: "0 0 20px rgba(0,245,160,0.25)"
                         }
                       : { 
-                          background: "rgba(13,13,30,0.6)", 
+                          background: "rgba(10,12,22,0.8)", 
                           borderColor: "rgba(255,255,255,0.08)", 
                           color: "var(--text-secondary)" 
                         }
@@ -879,7 +895,7 @@ const ProjectsSection = () => {
       </section>
 
       {/* Grid de projetos com Carrossel Coverflow / Smooth Snap */}
-      <section className="pb-12 sm:pb-16 relative" style={{ background: "var(--bg-surface)" }}>
+      <section className="pb-12 sm:pb-16 relative bg-[#05060A]">
         <div className="container mx-auto px-2 sm:px-6">
           
           {/* Carrossel Horizontal Centralizado */}

@@ -1,236 +1,146 @@
-import { useEffect, useRef, useState } from 'react';
-import MaterialIcon from '@/components/ui/MaterialIcon';
+import { motion } from 'framer-motion';
+import { TrendingUp, Database, ShieldCheck, Rocket, PieChart, Trophy } from 'lucide-react';
 
 const benefits = [
   {
-    icon: 'trending_up',
-    badge: '+80% Eficiência',
-    title: 'Mais Produtividade',
-    description: 'Automatize tarefas repetitivas e libere sua equipe para focar em vendas e atendimento.',
-    color: '#6C63FF',
-    gradient: 'linear-gradient(135deg, #6C63FF, #A855F7)',
+    icon: <ShieldCheck size={24} strokeWidth={1.75} />,
+    badge: '100% Seu • Valor Patrimonial',
+    title: 'Propriedade Definitiva do Ativo',
+    description: 'Pare de queimar caixa pagando por usuário extra. O software construído é um ativo patrimonial da sua empresa, valorizando seu valuation e eliminando mensalidades de licença.',
+    accentColor: '#00F5A0',
+    tagColor: 'text-[#00F5A0] border-[#00F5A0]/30 bg-[#00F5A0]/10',
   },
   {
-    icon: 'database',
-    badge: 'Visão 360°',
-    title: 'Controle Total',
-    description: 'Centralize dados de clientes, financeiro e estoque em um único painel em tempo real.',
-    color: '#A855F7',
-    gradient: 'linear-gradient(135deg, #A855F7, #EC4899)',
+    icon: <TrendingUp size={24} strokeWidth={1.75} />,
+    badge: '-80% Trabalho Manual',
+    title: 'Orquestração n8n & IA Ativa',
+    description: 'Elimine 80%+ do retrabalho manual. Conectamos seu WhatsApp, gateway de pagamento, emissor fiscal e ERP em um fluxo único, auditável e imune a erros humanos.',
+    accentColor: '#7048E8',
+    tagColor: 'text-[#C4B5FD] border-[#7048E8]/30 bg-[#7048E8]/10',
   },
   {
-    icon: 'attach_money',
-    badge: 'Redução de Custos',
-    title: 'Zero Desperdício',
-    description: 'Elimine erros humanos e pare de pagar mensalidades caras por ferramentas que não atendem sua rotina.',
-    color: '#10B981',
-    gradient: 'linear-gradient(135deg, #10B981, #00D4FF)',
+    icon: <Rocket size={24} strokeWidth={1.75} />,
+    badge: 'Latência Sub-50ms',
+    title: 'Escalabilidade Enterprise',
+    description: 'Engenharia robusta em React, Vite, Node.js e bancos PostgreSQL/Supabase. Sua operação atende de 100 a centenas de milhares de clientes simultâneos com estabilidade absoluta.',
+    accentColor: '#00D4FF',
+    tagColor: 'text-[#00D4FF] border-[#00D4FF]/30 bg-[#00D4FF]/10',
   },
   {
-    icon: 'rocket_launch',
-    badge: 'Sem Limites',
-    title: 'Escala com Você',
-    description: 'Seu sistema evolui no ritmo da sua empresa sem precisar migrar ou trocar de software no futuro.',
-    color: '#F59E0B',
-    gradient: 'linear-gradient(135deg, #F59E0B, #FF3CAC)',
+    icon: <PieChart size={24} strokeWidth={1.75} />,
+    badge: 'Telemetria em Tempo Real',
+    title: 'Dashboards Executivos Vivos',
+    description: 'Tenha visibilidade 360° de margem de lucro, CAC, LTV, faturamento por canal e churn em segundos — sem esperar fechar o mês ou cruzar planilhas que travam.',
+    accentColor: '#FFB703',
+    tagColor: 'text-[#FFB703] border-[#FFB703]/30 bg-[#FFB703]/10',
   },
   {
-    icon: 'pie_chart',
-    badge: 'Decisões Rápidas',
-    title: 'Dashboards com IA',
-    description: 'Relatórios claros e automáticos que mostram exatamente onde lucrar mais.',
-    color: '#3B82F6',
-    gradient: 'linear-gradient(135deg, #3B82F6, #6C63FF)',
+    icon: <Database size={24} strokeWidth={1.75} />,
+    badge: 'Operação 24/7/365',
+    title: 'Agentes Autônomos de Vendas',
+    description: 'Robôs com inteligência artificial contextual treinados para o seu negócio que qualificam clientes no WhatsApp, enviam orçamentos, tiram dúvidas e recebem via PIX 24h por dia.',
+    accentColor: '#00F5A0',
+    tagColor: 'text-[#00F5A0] border-[#00F5A0]/30 bg-[#00F5A0]/10',
   },
   {
-    icon: 'emoji_events',
-    badge: '100% Exclusivo',
-    title: 'Vantagem Competitiva',
-    description: 'Tenha uma solução com a sua marca e processos — seus concorrentes não terão igual.',
-    color: '#EC4899',
-    gradient: 'linear-gradient(135deg, #EC4899, #FF3CAC)',
+    icon: <Trophy size={24} strokeWidth={1.75} />,
+    badge: 'Vantagem Competitiva Pura',
+    title: 'Blindagem Inegociável',
+    description: 'Seus concorrentes dividem o mesmo SaaS engessado que o mercado inteiro usa. Você opera com fluxos cirurgicamente customizados para a sua cultura e nicho comercial.',
+    accentColor: '#7048E8',
+    tagColor: 'text-[#C4B5FD] border-[#7048E8]/30 bg-[#7048E8]/10',
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring" as const, stiffness: 260, damping: 20 },
+  },
+};
+
 const BenefitsSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll('.reveal');
-            reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 60);
-            });
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      id="beneficios"
-      ref={sectionRef}
-      className="py-10 sm:py-16 relative overflow-hidden"
-      style={{ background: 'var(--bg-surface)' }}
-    >
-      {/* Background ambient lighting */}
-      <div
-        className="absolute top-0 right-0 w-80 h-80 pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at top right, rgba(168,85,247,0.08) 0%, transparent 60%)',
-          filter: 'blur(50px)',
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-80 h-80 pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at bottom left, rgba(255,60,172,0.06) 0%, transparent 60%)',
-          filter: 'blur(50px)',
-        }}
-      />
-      <div className="absolute inset-0 dot-grid opacity-15 pointer-events-none" />
+    <section id="beneficios" className="relative border-t border-white/[0.06] bg-[#05060A] py-24 sm:py-32">
+      {/* Ambient Lighting */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-[-10%] right-[-10%] h-[550px] w-[550px] rounded-full bg-[#7048E8]/[0.08] blur-[130px]" />
+        <div className="absolute bottom-[-10%] left-[-10%] h-[550px] w-[550px] rounded-full bg-[#00F5A0]/[0.06] blur-[130px]" />
+      </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        
-        {/* Header Compacto & Impactante */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10 reveal">
-          <div className="badge-chip mb-2.5 mx-auto inline-flex items-center gap-1.5">
-            <MaterialIcon name="emoji_events" size={13} color="#6C63FF" />
-            <span>Vantagens do Sob Medida</span>
-          </div>
-          <h2
-            className="font-bold text-2xl sm:text-4xl md:text-5xl mb-2 sm:mb-3 text-white"
-            style={{ letterSpacing: '-0.03em' }}
-          >
-            Por que um sistema{' '}
-            <span className="gradient-text">personalizado?</span>
-          </h2>
-          <p className="text-xs sm:text-base text-gray-300 leading-relaxed">
-            Esqueça softwares genéricos engessados. Criamos tecnologia que se adapta 100% à sua operação.
-          </p>
-        </div>
-
-        {/* Comparativo Rápido de 1 Linha (Alto Impacto UX no Mobile) */}
-        <div className="max-w-3xl mx-auto mb-6 sm:mb-8 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 reveal">
-          <div className="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-red-500/[0.06] border border-red-500/20 text-gray-300 text-xs">
-            <MaterialIcon name="cancel" size={16} className="text-red-400 flex-shrink-0" />
-            <span><strong>Software Genérico:</strong> Engessado, complexo e com mensalidades infinitas.</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[#6C63FF]/[0.08] border border-[#6C63FF]/30 text-white text-xs">
-            <MaterialIcon name="check_circle" size={16} className="text-emerald-400 flex-shrink-0" />
-            <span><strong>Intelektus Sob Medida:</strong> 100% moldado aos seus processos e sem limites.</span>
-          </div>
-        </div>
-
-        {/* Grid Compacto 2 Colunas Mobile / 3 Colunas Desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 mb-6 sm:mb-10">
-          {benefits.map((b, i) => {
-            const isHovered = hoveredIdx === i;
-            return (
-              <div
-                key={i}
-                onMouseEnter={() => setHoveredIdx(i)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className="card-glass rounded-2xl p-3 sm:p-5 group cursor-default flex flex-col justify-between reveal relative overflow-hidden transition-all duration-300 hover:border-[#6C63FF]/50"
-              >
-                {/* Glow de hover suave */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{ background: `radial-gradient(ellipse at top left, ${b.color}15 0%, transparent 60%)` }}
-                />
-
-                <div className="relative z-10">
-                  {/* Topo do Card: Ícone + Badge de Impacto */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 sm:mb-3">
-                    <div
-                      className="w-8 h-8 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
-                      style={{
-                        background: `${b.color}18`,
-                        border: `1px solid ${b.color}40`,
-                        boxShadow: isHovered ? `0 0 20px ${b.color}35` : 'none',
-                      }}
-                    >
-                      <MaterialIcon name={b.icon} size={18} color={b.color} />
-                    </div>
-
-                    <span 
-                      className="self-start sm:self-auto text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-md"
-                      style={{
-                        background: `${b.color}15`,
-                        color: b.color,
-                        border: `1px solid ${b.color}30`,
-                      }}
-                    >
-                      {b.badge}
-                    </span>
-                  </div>
-
-                  {/* Título & Descrição Concisa */}
-                  <h3 className="font-bold text-xs sm:text-base text-white mb-1 leading-snug">
-                    {b.title}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-gray-300 leading-relaxed line-clamp-3 sm:line-clamp-none">
-                    {b.description}
-                  </p>
-                </div>
-
-                {/* Linha gradiente decorativa inferior */}
-                <div
-                  className="h-0.5 rounded-full w-0 group-hover:w-full transition-all duration-500 mt-2 sm:mt-3"
-                  style={{ background: `linear-gradient(to right, ${b.color}, transparent)` }}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* CTA Banner Compacto */}
-        <div
-          className="rounded-2xl p-4 sm:p-7 text-center relative overflow-hidden reveal max-w-3xl mx-auto"
-          style={{
-            background: 'rgba(13,13,30,0.85)',
-            border: '1px solid rgba(108,99,255,0.25)',
-          }}
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring" as const, stiffness: 260, damping: 20 }}
+          className="mx-auto max-w-3xl text-center mb-16"
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse at center, rgba(108,99,255,0.12) 0%, transparent 60%)' }}
-          />
-          <div
-            className="absolute top-0 left-0 right-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, transparent, rgba(108,99,255,0.8), rgba(255,60,172,0.6), transparent)' }}
-          />
-
-          <h3
-            className="font-bold text-lg sm:text-2xl mb-1.5 sm:mb-2 text-white relative z-10"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            Pronto para transformar sua empresa?
-          </h3>
-          <p className="mb-4 sm:mb-6 text-xs sm:text-sm text-gray-300 max-w-lg mx-auto relative z-10 leading-relaxed">
-            Agende um diagnóstico gratuito e descubra a solução ideal para o seu modelo de negócio.
+          <span className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5A0]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00F5A0] shadow-[0_0_8px_#00F5A0]" />
+            Vantagem Estratégica & Propriedade
+          </span>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl mb-5 leading-tight">
+            Por que Empresas que Faturam Alto{' '}
+            <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+              Param de Alugar Softwares Prontos?
+            </span>
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal">
+            Sistemas de prateleira cobram mensalidade por usuário, limitam seus processos e travam sua expansão. A Intelektus constrói tecnologia proprietária — sem custo de licença por funcionário e 100% moldada à sua operação.
           </p>
+        </motion.div>
 
-          <a
-            href="https://api.whatsapp.com/send/?phone=557199088651&text=Ol%C3%A1%21+Gostaria+de+um+diagn%C3%B3stico+gratuito+para+minha+empresa.&type=phone_number&app_absent=0"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 inline-flex btn-glow text-white font-bold px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl text-xs sm:text-sm items-center gap-2 shadow-xl hover:scale-[1.02] transition-transform cursor-pointer"
-          >
-            <MaterialIcon name="auto_awesome" size={16} className="text-yellow-300" />
-            Quero um diagnóstico gratuito
-            <MaterialIcon name="arrow_forward" size={16} />
-          </a>
-        </div>
+        {/* Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {benefits.map((b) => (
+            <motion.div
+              key={b.title}
+              variants={itemVariants}
+              className="group relative rounded-2xl border border-white/[0.08] bg-[#0A0C16]/70 p-7 backdrop-blur-xl transition-all duration-300 hover:border-white/[0.18] hover:bg-[#0D1020]/90 hover:-translate-y-1 shadow-lg hover:shadow-2xl"
+            >
+              {/* Glow Effect */}
+              <div
+                className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-0 blur-[60px] transition-opacity duration-500 group-hover:opacity-100"
+                style={{ backgroundColor: `${b.accentColor}33` }}
+              />
 
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="mb-5 flex items-center justify-between">
+                  <div 
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:border-white/[0.2] group-hover:scale-105"
+                    style={{ color: b.accentColor }}
+                  >
+                    {b.icon}
+                  </div>
+                  <span className={`rounded-full border px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider ${b.tagColor}`}>
+                    {b.badge}
+                  </span>
+                </div>
+                <h3 className="mb-2.5 text-lg font-bold tracking-tight text-white group-hover:text-white transition-colors">{b.title}</h3>
+                <p className="text-sm leading-relaxed text-zinc-400 flex-1">{b.description}</p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

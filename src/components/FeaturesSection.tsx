@@ -1,574 +1,338 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from 'framer-motion';
-import MaterialIcon from '@/components/ui/MaterialIcon';
+import React, { useState, useRef } from 'react';
+import { motion, useMotionValue, useTransform, type MotionStyle } from 'framer-motion';
+import {
+  Terminal,
+  Cpu,
+  Workflow,
+  Boxes,
+  Zap,
+  BrainCircuit,
+  BarChart3,
+  Globe,
+  Users,
+  Smartphone,
+  Link2,
+  Mail,
+  ArrowUpRight,
+  ChevronRight,
+  Sparkles,
+  Layers
+} from 'lucide-react';
+import WorkflowMotionSimulator from './WorkflowMotionSimulator';
+
+/* ──────────────────────────────────────────────
+   DATA MODEL
+   ────────────────────────────────────────────── */
 
 interface SolutionItem {
   id: string;
   title: string;
   tag: string;
-  icon: string;
-  color: string;
-  gradient: string;
+  icon: React.ElementType;
   summary: string;
   description: string;
   highlights: string[];
   whatsappText: string;
+  accent: string;
+  category: 'core' | 'ai' | 'mobile' | 'growth';
 }
+
+const ACCENT_MAP: Record<string, { border: string; bg: string; text: string; glow: string; shadow: string }> = {
+  cyan:    { border: 'border-cyan-500/30',    bg: 'bg-cyan-500/10',    text: 'text-cyan-400',    glow: 'shadow-[0_0_30px_rgba(0,245,212,0.15)]', shadow: 'hover:border-cyan-400/40' },
+  violet:  { border: 'border-violet-500/30',  bg: 'bg-violet-500/10',  text: 'text-violet-400',  glow: 'shadow-[0_0_30px_rgba(108,99,255,0.15)]', shadow: 'hover:border-violet-400/40' },
+  amber:   { border: 'border-amber-500/30',   bg: 'bg-amber-500/10',   text: 'text-amber-400',   glow: 'shadow-[0_0_30px_rgba(245,158,11,0.15)]', shadow: 'hover:border-amber-400/40' },
+  emerald: { border: 'border-emerald-500/30', bg: 'bg-emerald-500/10', text: 'text-emerald-400', glow: 'shadow-[0_0_30px_rgba(16,185,129,0.15)]', shadow: 'hover:border-emerald-400/40' },
+  blue:    { border: 'border-blue-500/30',    bg: 'bg-blue-500/10',    text: 'text-blue-400',    glow: 'shadow-[0_0_30px_rgba(59,130,246,0.15)]', shadow: 'hover:border-blue-400/40' },
+  pink:    { border: 'border-pink-500/30',    bg: 'bg-pink-500/10',    text: 'text-pink-400',    glow: 'shadow-[0_0_30px_rgba(255,60,172,0.15)]', shadow: 'hover:border-pink-400/40' },
+  orange:  { border: 'border-orange-500/30',  bg: 'bg-orange-500/10',  text: 'text-orange-400',  glow: 'shadow-[0_0_30px_rgba(249,115,22,0.15)]', shadow: 'hover:border-orange-400/40' },
+  teal:    { border: 'border-teal-500/30',    bg: 'bg-teal-500/10',    text: 'text-teal-400',    glow: 'shadow-[0_0_30px_rgba(20,184,166,0.15)]', shadow: 'hover:border-teal-400/40' },
+};
 
 const solutions: SolutionItem[] = [
   {
     id: 'sistemas-sob-medida',
     title: 'Sistemas Sob Medida',
     tag: 'Core & Enterprise',
-    icon: 'tune',
-    color: '#6C63FF',
-    gradient: 'linear-gradient(135deg, #6C63FF 0%, #A855F7 100%)',
-    summary: 'Arquitetura de software 100% personalizada para sua empresa',
-    description: 'Desenvolvimento do zero ao deploy com regras exclusivas do seu negócio, sem limitações de templates ou taxas abusivas por usuário.',
-    highlights: [
-      'Zero mensalidades infinitas de terceiros',
-      'Código limpo, documentado e de sua propriedade',
-      'Painel administrativo completo e responsivo'
-    ],
+    category: 'core',
+    icon: Terminal,
+    accent: 'violet',
+    summary: 'Arquitetura de software 100% personalizada',
+    description: 'Desenvolvimento do zero ao deploy com regras exclusivas do seu negócio, sem limitações ou mensalidades de templates prontos.',
+    highlights: ['Zero mensalidades infinitas', 'Código limpo e documentado', 'Painel administrativo completo'],
     whatsappText: 'Olá Henrique! Gostaria de conversar sobre o desenvolvimento de um Sistema Sob Medida para minha empresa.',
   },
   {
     id: 'robos-atendimento',
-    title: 'Robôs de Atendimento com IA',
+    title: 'Robôs de Atendimento IA',
     tag: 'IA & Automação',
-    icon: 'smart_toy',
-    color: '#FF3CAC',
-    gradient: 'linear-gradient(135deg, #FF3CAC 0%, #EC4899 100%)',
-    summary: 'Atendimento inteligente 24 horas por dia sem filas',
-    description: 'Agentes conversacionais treinados nas regras do seu negócio que atendem no WhatsApp, tiram dúvidas, qualificam leads e realizam agendamentos.',
-    highlights: [
-      'Integração nativa com WhatsApp e Instagram',
-      'Treinado com histórico e catálogo da sua empresa',
-      'Encaminhamento inteligente para atendente humano'
-    ],
+    category: 'ai',
+    icon: BrainCircuit,
+    accent: 'pink',
+    summary: 'Atendimento inteligente 24h sem filas',
+    description: 'Agentes conversacionais treinados nas regras da sua empresa que atendem no WhatsApp, tiram dúvidas e qualificam leads.',
+    highlights: ['Integração WhatsApp e Instagram', 'Treinado com seu catálogo e regras', 'Encaminhamento humano inteligente'],
     whatsappText: 'Olá Henrique! Quero saber mais sobre os Robôs de Atendimento com IA para o WhatsApp da minha empresa.',
   },
   {
     id: 'automacoes-n8n',
     title: 'Automações & n8n',
     tag: 'Produtividade',
-    icon: 'bolt',
-    color: '#F59E0B',
-    gradient: 'linear-gradient(135deg, #F59E0B 0%, #F97316 100%)',
-    summary: 'Elimine tarefas repetitivas e conecte sua operação',
-    description: 'Fluxos automatizados que conectam formulários, planilhas, bancos de dados e sistemas de pagamento sem necessidade de intervenção humana.',
-    highlights: [
-      'Economia de até 80% do tempo em rotinas manuais',
-      'Disparos automáticos e geração de documentos',
-      'Infraestrutura segura em nuvem com alta disponibilidade'
-    ],
+    category: 'ai',
+    icon: Workflow,
+    accent: 'amber',
+    summary: 'Elimine tarefas repetitivas',
+    description: 'Fluxos automatizados que conectam formulários, planilhas, bancos de dados e sistemas de pagamento em tempo real.',
+    highlights: ['Economia de até 80% do tempo', 'Disparos automáticos e sem falhas', 'Infraestrutura segura em nuvem'],
     whatsappText: 'Olá Henrique! Gostaria de automatizar processos e rotinas com n8n na minha operação.',
   },
   {
-    id: 'captura-leads',
-    title: 'Captura de Leads & Funis',
-    tag: 'Vendas & Crescimento',
-    icon: 'ads_click',
-    color: '#10B981',
-    gradient: 'linear-gradient(135deg, #10B981 0%, #00F5D4 100%)',
-    summary: 'Páginas e funis de alta conversão para atrair clientes',
-    description: 'Landing pages de alta performance, projetadas especificamente para dispositivos móveis, com carregamento em menos de 1 segundo.',
-    highlights: [
-      'Design persuasivo focado em geração de orçamentos',
-      'Rastreamento avançado de conversão e eventos',
-      'Integração direta com CRM e WhatsApp'
-    ],
-    whatsappText: 'Olá Henrique! Preciso de uma estrutura de Captura de Leads e Funis de alta conversão.',
-  },
-  {
-    id: 'disparos-whatsapp',
-    title: 'Disparos no WhatsApp',
-    tag: 'Mensageria Inteligente',
-    icon: 'campaign',
-    color: '#00D4FF',
-    gradient: 'linear-gradient(135deg, #00D4FF 0%, #3B82F6 100%)',
-    summary: 'Campanhas em massa segmentadas e com alta entrega',
-    description: 'Envio de mensagens personalizadas para sua base de clientes com proteção antibloqueio, intervalos inteligentes e relatórios de entrega.',
-    highlights: [
-      'Comunicação direta com 98% de taxa de abertura',
-      'Variáveis dinâmicas de nome e dados do cliente',
-      'Relatórios em tempo real de envios e respostas'
-    ],
-    whatsappText: 'Olá Henrique! Tenho interesse na solução de Disparos Segmentados no WhatsApp.',
-  },
-  {
-    id: 'inteligencia-artificial',
-    title: 'Inteligência Artificial Aplicada',
-    tag: 'Inovação & Dados',
-    icon: 'psychology',
-    color: '#A855F7',
-    gradient: 'linear-gradient(135deg, #A855F7 0%, #6C63FF 100%)',
-    summary: 'Modelos de linguagem e IA conectados aos seus dados',
-    description: 'Crie agentes corporativos que analisam relatórios, extraem dados de notas fiscais e documentos, e geram insights automáticos para tomada de decisão.',
-    highlights: [
-      'Modelos OpenAI GPT-4o e Claude adaptados à sua empresa',
-      'Privacidade e segurança de dados corporativos',
-      'Análise preditiva e sumarização instantânea'
-    ],
-    whatsappText: 'Olá Henrique! Gostaria de aplicar Inteligência Artificial nos dados e processos da minha empresa.',
+    id: 'apps-corporativos',
+    title: 'Apps Mobile & PWA',
+    tag: 'Mobile First',
+    category: 'mobile',
+    icon: Smartphone,
+    accent: 'cyan',
+    summary: 'Apps modernos iOS e Android',
+    description: 'Soluções móveis fluidas com suporte offline, notificações push e geolocalização para equipes de campo e clientes.',
+    highlights: ['Design ergonômico na ponta dos dedos', 'Acesso rápido sem burocracia de loja', 'Sincronização em tempo real'],
+    whatsappText: 'Olá Henrique! Gostaria de desenvolver um Aplicativo Móvel Corporativo para minha empresa.',
   },
   {
     id: 'dashboards-kpis',
     title: 'Dashboards & KPIs em Tempo Real',
     tag: 'Gestão Executiva',
-    icon: 'monitoring',
-    color: '#EC4899',
-    gradient: 'linear-gradient(135deg, #EC4899 0%, #FF3CAC 100%)',
-    summary: 'Visão 360° da sua empresa em uma única tela',
-    description: 'Centralize dados financeiros, vendas, estoque e desempenho operacional em painéis gráficos interativos e acessíveis de qualquer dispositivo.',
-    highlights: [
-      'Métricas atualizadas em tempo real',
-      'Filtros por período, vendedor e categoria',
-      'Alertas automáticos de metas e anomalias'
-    ],
+    category: 'growth',
+    icon: BarChart3,
+    accent: 'emerald',
+    summary: 'Visão 360° em uma tela',
+    description: 'Centralize dados financeiros, vendas e métricas operacionais em painéis gráficos intuitivos com alertas preditivos.',
+    highlights: ['Métricas em tempo real', 'Filtros avançados e DRE automático', 'Alertas no WhatsApp da diretoria'],
     whatsappText: 'Olá Henrique! Preciso de um Dashboard personalizado com KPIs da minha operação.',
   },
   {
     id: 'sistemas-web-saas',
-    title: 'Sistemas Web & SaaS',
-    tag: 'Plataformas Cloud',
-    icon: 'public',
-    color: '#3B82F6',
-    gradient: 'linear-gradient(135deg, #3B82F6 0%, #00D4FF 100%)',
-    summary: 'Plataformas completas e escaláveis na nuvem',
-    description: 'Transforme sua ideia ou processo em uma plataforma SaaS moderna com gestão de assinaturas, controle de permissões e segurança nível bancário.',
-    highlights: [
-      'Arquitetura multi-tenant escalável',
-      'Integração com gateways de pagamento (Pix, Cartão)',
-      'Backup diário e redundância em nuvem'
-    ],
+    title: 'Plataformas SaaS & Cloud',
+    tag: 'Escalabilidade',
+    category: 'core',
+    icon: Globe,
+    accent: 'blue',
+    summary: 'Plataformas escaláveis na nuvem',
+    description: 'Transforme sua ideia em uma plataforma SaaS moderna com gestão de assinaturas recorrentes e segurança avançada.',
+    highlights: ['Arquitetura multi-tenant', 'Gateways de pagamento integrados', 'Backup diário e redundância'],
     whatsappText: 'Olá Henrique! Quero desenvolver uma Plataforma SaaS / Sistema Web para meu negócio.',
   },
   {
     id: 'crm-personalizado',
     title: 'CRM Personalizado',
     tag: 'Gestão Comercial',
-    icon: 'groups',
-    color: '#14B8A6',
-    gradient: 'linear-gradient(135deg, #14B8A6 0%, #10B981 100%)',
-    summary: 'Controle de vendas, clientes e pipeline estruturado',
-    description: 'Um funil comercial adaptado ao seu ciclo de venda real, com histórico de conversas, lembretes de follow-up e controle de comissões.',
-    highlights: [
-      'Pipeline visual estilo Kanban (arrastar e soltar)',
-      'Histórico unificado de contatos e propostas',
-      'Zero perda de oportunidades por falta de acompanhamento'
-    ],
+    category: 'growth',
+    icon: Users,
+    accent: 'teal',
+    summary: 'Pipeline estruturado',
+    description: 'Funil comercial adaptado ao seu ciclo de venda real com histórico de conversas, comissões e alertas de follow-up.',
+    highlights: ['Kanban arrastar e soltar', 'Histórico unificado de conversas', 'Zero perda de oportunidades'],
     whatsappText: 'Olá Henrique! Gostaria de implantar um CRM Personalizado para minha equipe comercial.',
-  },
-  {
-    id: 'apps-corporativos',
-    title: 'Apps Corporativos & PWA',
-    tag: 'Mobile First',
-    icon: 'smartphone',
-    color: '#8B5CF6',
-    gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
-    summary: 'Aplicativos modernos e rápidos para iOS e Android',
-    description: 'Soluções móveis instaláveis sem burocracia de lojas, com suporte offline, notificações push e navegação ultrafluida com gestos.',
-    highlights: [
-      'Design ergonômico feito para uso com uma mão',
-      'Acesso rápido direto na tela inicial do celular',
-      'Sincronização em tempo real com o banco de dados'
-    ],
-    whatsappText: 'Olá Henrique! Gostaria de desenvolver um Aplicativo Móvel Corporativo para minha empresa.',
   },
   {
     id: 'integracoes-apis',
     title: 'Integrações & APIs',
     tag: 'Conectividade Total',
-    icon: 'link',
-    color: '#F97316',
-    gradient: 'linear-gradient(135deg, #F97316 0%, #F59E0B 100%)',
-    summary: 'Conecte seus sistemas existentes sem retrabalho',
-    description: 'Integramos seu ERP atual (Bling, Tiny, Omie), sistemas de pagamento, e-commerces e planilhas para operarem de forma 100% sincronizada.',
-    highlights: [
-      'Eliminação de digitação manual de notas e pedidos',
-      'Webhooks bidirecionais instantâneos',
-      'Monitoramento ativo de falhas e logs'
-    ],
+    category: 'core',
+    icon: Link2,
+    accent: 'orange',
+    summary: 'Conecte sistemas sem retrabalho',
+    description: 'Integramos seu ERP atual, sistemas de pagamento, e-commerces e órgãos fiscais para operarem 100% sincronizados.',
+    highlights: ['Zero digitação manual em planilhas', 'Webhooks bidirecionais', 'Monitoramento ativo de falhas'],
     whatsappText: 'Olá Henrique! Preciso integrar sistemas e APIs existentes na minha empresa.',
   },
   {
-    id: 'email-marketing',
-    title: 'E-mail Marketing & Réguas',
-    tag: 'Relacionamento',
-    icon: 'mail',
-    color: '#06B6D4',
-    gradient: 'linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%)',
-    summary: 'Campanhas automatizadas que chegam na hora certa',
-    description: 'Crie réguas de relacionamento para onboarding, recuperação de clientes inativos, pós-venda e comunicações estratégicas automatizadas.',
-    highlights: [
-      'Alta entregabilidade na caixa de entrada principal',
-      'Gatilhos baseados no comportamento do cliente',
-      'Templates modernos e responsivos'
-    ],
-    whatsappText: 'Olá Henrique! Gostaria de estruturar automações de E-mail Marketing e réguas de clientes.',
+    id: 'captura-leads',
+    title: 'Funis & Páginas de Alta Conversão',
+    tag: 'Vendas & Crescimento',
+    category: 'growth',
+    icon: ArrowUpRight,
+    accent: 'emerald',
+    summary: 'Carregamento instantâneo',
+    description: 'Landing pages de alta performance projetadas com copywriting persuasivo e rastreamento avançado de conversão.',
+    highlights: ['Carregamento < 1s no mobile', 'Rastreamento pixel e eventos', 'Integração direta com CRM e WhatsApp'],
+    whatsappText: 'Olá Henrique! Preciso de uma estrutura de Captura de Leads e Funis de alta conversão.',
   },
 ];
 
-// Card do topo arrastável (Tinder Card)
-interface TinderCardProps {
-  item: SolutionItem;
-  index: number;
-  total: number;
-  onSwipe: (direction: 'left' | 'right') => void;
-  isFront: boolean;
-  stackOffset: number; // 0 para o card ativo, 1 para o segundo, 2 para o terceiro
-  exitDirection: 'left' | 'right';
-}
+/* ──────────────────────────────────────────────
+   3D TILT CARD COM MOUSE SPOTLIGHT (Linear/Framer)
+   ────────────────────────────────────────────── */
 
-const TinderCard: React.FC<TinderCardProps> = ({
-  item,
-  index,
-  total,
-  onSwipe,
-  isFront,
-  stackOffset,
-  exitDirection,
-}) => {
+const springTransition = { type: "spring" as const, stiffness: 260, damping: 20 };
+
+function TiltCard({ item, index }: { item: SolutionItem; index: number }) {
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-240, 0, 240], [-18, 0, 18]);
-  const likeOpacity = useTransform(x, [25, 100], [0, 1]);
-  const nopeOpacity = useTransform(x, [-25, -100], [0, 1]);
+  const y = useMotionValue(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
-  const handleDragEnd = (_e: any, info: PanInfo) => {
-    const threshold = 65;
-    const velocityThreshold = 220;
+  const rotateX = useTransform(y, [-150, 150], [6, -6]);
+  const rotateY = useTransform(x, [-150, 150], [-6, 6]);
 
-    if (info.offset.x > threshold || info.velocity.x > velocityThreshold) {
-      onSwipe('right');
-    } else if (info.offset.x < -threshold || info.velocity.x < -velocityThreshold) {
-      onSwipe('left');
-    }
-  };
+  const ref = useRef<HTMLDivElement>(null);
 
-  const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=557199088651&text=${encodeURIComponent(
-    item.whatsappText
-  )}&type=phone_number&app_absent=0`;
+  function handleMouseMove(e: React.MouseEvent) {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const curX = e.clientX - rect.left;
+    const curY = e.clientY - rect.top;
 
-  // Configuração de profundidade da pilha
-  const scale = 1 - stackOffset * 0.05;
-  const translateY = stackOffset * 14;
-  const opacity = 1 - stackOffset * 0.28;
-  const blur = stackOffset > 0 ? `${stackOffset * 1.5}px` : '0px';
+    x.set(curX - rect.width / 2);
+    y.set(curY - rect.height / 2);
+    mouseX.set(curX);
+    mouseY.set(curY);
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  const accent = ACCENT_MAP[item.accent] ?? ACCENT_MAP.cyan;
+  const Icon = item.icon;
+  const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=557199088651&text=${encodeURIComponent(item.whatsappText)}&type=phone_number&app_absent=0`;
 
   return (
     <motion.div
-      className="absolute top-0 left-0 right-0 mx-auto w-full max-w-[360px] sm:max-w-[400px] select-none touch-pan-y"
-      style={{
-        zIndex: 30 - stackOffset,
-        x: isFront ? x : 0,
-        rotate: isFront ? rotate : 0,
-        cursor: isFront ? 'grab' : 'default',
-        transformOrigin: 'bottom center',
-      }}
-      variants={{
-        enter: {
-          scale: 0.88,
-          y: 28,
-          opacity: 0,
-        },
-        animate: {
-          scale,
-          y: translateY,
-          opacity,
-          filter: `blur(${blur})`,
-          transition: {
-            type: 'spring',
-            stiffness: 340,
-            damping: 26,
-          },
-        },
-        exit: (customDirection: 'left' | 'right') => ({
-          x: customDirection === 'right' ? 500 : -500,
-          rotate: customDirection === 'right' ? 24 : -24,
-          opacity: 0,
-          scale: 0.88,
-          transition: {
-            duration: 0.32,
-            ease: [0.32, 0.72, 0, 1],
-          },
-        }),
-      }}
-      custom={exitDirection}
-      initial={stackOffset === 2 ? 'enter' : false}
-      animate="animate"
-      exit="exit"
-      drag={isFront ? 'x' : false}
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.85}
-      onDragEnd={isFront ? handleDragEnd : undefined}
-      whileTap={isFront ? { cursor: 'grabbing' } : undefined}
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ ...springTransition, delay: (index % 3) * 0.08 }}
+      style={{ rotateX, rotateY, transformStyle: "preserve-3d" } as MotionStyle}
+      className={`group relative rounded-3xl border border-white/[0.08] bg-[#07090E]/90 p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 ${accent.shadow} hover:bg-[#0B0E17] ${accent.glow} flex flex-col justify-between`}
     >
-      <div
-        className="relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-2xl transition-colors duration-300 min-h-[490px] sm:min-h-[510px]"
-        style={{
-          background: 'rgba(11, 11, 26, 0.94)',
-          border: `1.5px solid ${item.color}45`,
-          boxShadow: `0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px ${item.color}20`,
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-        }}
-      >
-        {/* Glow de fundo ambiental */}
-        <div
-          className="absolute -top-24 -right-24 w-56 h-56 rounded-full pointer-events-none opacity-40"
-          style={{
-            background: `radial-gradient(circle, ${item.color} 0%, transparent 70%)`,
-            filter: 'blur(40px)',
-          }}
-        />
+      {/* Specular highlight on top edge */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-        {/* Linha gradiente no topo do card */}
-        <div
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{ background: item.gradient }}
-        />
-
-        {/* Stamps visuais que aparecem enquanto o usuário arrasta */}
-        {isFront && (
-          <>
-            {/* Stamp "INTERESSE / QUERO" (quando arrasta para a direita) */}
-            <motion.div
-              style={{ opacity: likeOpacity }}
-              className="absolute top-5 left-5 z-40 px-3.5 py-1.5 rounded-xl border-2 border-[#00F5D4] bg-[#00F5D4]/15 backdrop-blur-md shadow-[0_0_20px_rgba(0,245,212,0.4)] pointer-events-none rotate-[-12deg]"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#00F5D4] uppercase">
-                <MaterialIcon name="favorite" size={14} fill className="text-[#00F5D4]" />
-                Quero Este
-              </div>
-            </motion.div>
-
-            {/* Stamp "PASSAR" (quando arrasta para a esquerda) */}
-            <motion.div
-              style={{ opacity: nopeOpacity }}
-              className="absolute top-5 right-5 z-40 px-3.5 py-1.5 rounded-xl border-2 border-[#FF3CAC] bg-[#FF3CAC]/15 backdrop-blur-md shadow-[0_0_20px_rgba(255,60,172,0.4)] pointer-events-none rotate-[12deg]"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#FF3CAC] uppercase">
-                <MaterialIcon name="close" size={14} className="text-[#FF3CAC]" />
-                Próximo
-              </div>
-            </motion.div>
-          </>
-        )}
-
-        {/* TOPO: Ícone Material Design + Badge + Contador */}
-        <div className="relative z-10">
-          <div className="flex items-center justify-between mb-5">
-            {/* Container do Ícone Material Design com Glow */}
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300"
-              style={{
-                background: `${item.color}20`,
-                border: `1.5px solid ${item.color}60`,
-                boxShadow: `0 0 25px ${item.color}35`,
-              }}
-            >
-              <MaterialIcon
-                name={item.icon}
-                size={28}
-                color={item.color}
-                weight={500}
-              />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span
-                className="text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
-                style={{
-                  background: `${item.color}18`,
-                  color: item.color,
-                  border: `1px solid ${item.color}40`,
-                }}
-              >
-                {item.tag}
-              </span>
-
-              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-400">
-                {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
-              </span>
-            </div>
+      {/* Internal Content */}
+      <div>
+        {/* Icon & Category Tag Header */}
+        <div className="flex items-center justify-between mb-5">
+          <div className={`h-12 w-12 rounded-2xl flex items-center justify-center border border-white/10 ${accent.bg} transition-all duration-300 group-hover:scale-110 shadow-inner`}>
+            <Icon className={`h-6 w-6 ${accent.text}`} strokeWidth={1.5} />
           </div>
-
-          {/* TÍTULO & RESUMO */}
-          <h3 className="font-extrabold text-xl sm:text-2xl text-white mb-2 tracking-tight">
-            {item.title}
-          </h3>
-          <p className="text-xs sm:text-sm font-medium text-[#00F5D4] mb-3">
-            {item.summary}
-          </p>
-
-          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
-            {item.description}
-          </p>
-
-          {/* LISTA DE DESTAQUES */}
-          <div className="space-y-2 mb-6">
-            {item.highlights.map((h, i) => (
-              <div key={i} className="flex items-start gap-2.5">
-                <div
-                  className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: `${item.color}25` }}
-                >
-                  <MaterialIcon
-                    name="check"
-                    size={11}
-                    color={item.color}
-                    weight={600}
-                  />
-                </div>
-                <span className="text-xs sm:text-[13px] text-gray-200 leading-tight">
-                  {h}
-                </span>
-              </div>
-            ))}
-          </div>
+          <span className={`font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-white/[0.08] bg-white/[0.02] ${accent.text}`}>
+            {item.tag}
+          </span>
         </div>
 
-        {/* RODAPÉ DO CARD: BOTÃO DE AÇÃO DIRETA + DICA TÁTIL */}
-        <div className="relative z-10 pt-4 border-t border-white/10 flex flex-col gap-3">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] shadow-lg"
-            style={{
-              background: item.gradient,
-              boxShadow: `0 4px 20px ${item.color}40`,
-            }}
-          >
-            <MaterialIcon name="chat" size={16} fill />
-            Conversar sobre esta Solução
-            <MaterialIcon name="arrow_forward" size={16} />
-          </a>
+        {/* Title + Description */}
+        <h3 className="mb-2 text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-white transition-colors">
+          {item.title}
+        </h3>
+        <p className="mb-5 text-xs sm:text-sm leading-relaxed text-zinc-400">
+          {item.description}
+        </p>
 
-          {isFront && (
-            <div className="flex items-center justify-center gap-2 text-[11px] text-gray-400 font-medium">
-              <MaterialIcon name="swipe" size={14} className="text-[#00F5D4] animate-pulse" />
-              <span>Arraste para o lado para ver a próxima</span>
-            </div>
-          )}
-        </div>
+        {/* Highlights */}
+        <ul className="mb-6 space-y-2">
+          {item.highlights.map((h, i) => (
+            <li key={i} className="flex items-start gap-2 text-xs text-zinc-300">
+              <ChevronRight className={`mt-0.5 h-3.5 w-3.5 flex-shrink-0 ${accent.text}`} strokeWidth={2.5} />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {/* CTA Button */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-flex items-center justify-between w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-white active:scale-[0.98]"
+      >
+        <span>Solicitar proposta desta solução</span>
+        <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" strokeWidth={2} />
+      </a>
     </motion.div>
   );
-};
+}
+
+/* ──────────────────────────────────────────────
+   SECTION COMPONENT
+   ────────────────────────────────────────────── */
 
 export const FeaturesSection: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [exitDirection, setExitDirection] = useState<'left' | 'right'>('right');
-  const sectionRef = useRef<HTMLElement>(null);
+  const [filter, setFilter] = useState<'all' | 'core' | 'ai' | 'mobile' | 'growth'>('all');
 
-  // Swipe function via gesto do dedo/mouse ou teclado
-  const handleSwipe = useCallback((direction: 'left' | 'right') => {
-    setExitDirection(direction);
-    setCurrentIndex((prev) => (prev + 1) % solutions.length);
-  }, []);
-
-  // Atalhos de teclado no desktop
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') handleSwipe('right');
-      if (e.key === 'ArrowLeft') handleSwipe('left');
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleSwipe]);
-
-  // Visibilidade para animação de reveal
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll('.reveal');
-            reveals.forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 70);
-            });
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Próximos 3 cards a renderizar na pilha
-  const visibleCards = [
-    { item: solutions[currentIndex], offset: 0, key: `${solutions[currentIndex].id}-${currentIndex}` },
-    { item: solutions[(currentIndex + 1) % solutions.length], offset: 1, key: `${solutions[(currentIndex + 1) % solutions.length].id}-${currentIndex + 1}` },
-    { item: solutions[(currentIndex + 2) % solutions.length], offset: 2, key: `${solutions[(currentIndex + 2) % solutions.length].id}-${currentIndex + 2}` },
-  ];
+  const filteredSolutions = solutions.filter((s) => {
+    if (filter === 'all') return true;
+    return s.category === filter;
+  });
 
   return (
-    <section
-      id="solucoes"
-      ref={sectionRef}
-      className="py-12 sm:py-20 relative overflow-hidden"
-      style={{ background: 'var(--bg-surface)' }}
-    >
-      <div className="section-divider absolute top-0 left-0 right-0" />
+    <section id="solucoes" className="relative py-20 sm:py-32 overflow-hidden bg-[#05060A] border-t border-white/[0.06]">
+      {/* Ambient volumetric lighting */}
+      <div className="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[900px] rounded-full bg-[#7048E8]/[0.06] blur-[150px]" />
+      <div className="pointer-events-none absolute right-[-5%] bottom-1/4 h-[500px] w-[500px] rounded-full bg-[#00F5A0]/[0.05] blur-[130px]" />
 
-      {/* Iluminação de fundo imersiva */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-        style={{
-          width: '750px',
-          height: '550px',
-          background: 'radial-gradient(ellipse, rgba(108,99,255,0.09) 0%, transparent 70%)',
-          filter: 'blur(60px)',
-        }}
-      />
-      <div className="absolute inset-0 dot-grid opacity-15 pointer-events-none" />
-
-      <div className="container mx-auto px-4 relative z-10 max-w-4xl">
-        {/* CABEÇALHO DA SEÇÃO */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 reveal">
-          <div className="badge-chip mb-3 mx-auto inline-flex items-center gap-1.5">
-            <MaterialIcon name="tune" size={14} color="#00F5D4" />
-            <span>Nossas Soluções</span>
-          </div>
-
-          <h2
-            className="font-extrabold text-2xl sm:text-4xl md:text-5xl mb-3 text-white tracking-tight"
-          >
-            Tudo que seu negócio precisa{' '}
-            <span className="gradient-text">em um só lugar</span>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true }}
+          transition={springTransition}
+          className="mb-14 max-w-3xl"
+        >
+          <span className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5A0]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00F5A0] shadow-[0_0_8px_#00F5A0]" />
+            Ecossistema Completo de Engenharia & IA
+          </span>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
+            Soluções proprietárias que{' '}
+            <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+              escalam sua empresa.
+            </span>
           </h2>
-
-          <p className="text-xs sm:text-base text-gray-300 leading-relaxed max-w-lg mx-auto">
-            Arraste os cards para o lado para explorar cada tecnologia e encontrar a solução sob medida para sua operação.
+          <p className="text-sm sm:text-base leading-relaxed text-zinc-400 max-w-2xl font-normal">
+            Do sistema web sob medida à orquestração de agentes autônomos no WhatsApp. Cada módulo é construído para eliminar gargalos e acelerar o faturamento.
           </p>
+        </motion.div>
+
+        {/* Embedded Interactive Workflow Simulator Banner */}
+        <div className="mb-16">
+          <WorkflowMotionSimulator />
         </div>
 
-        {/* CONTAINER DO CARD STACK TINDER (SOMENTE ARRASTO COM O DEDO) */}
-        <div className="relative w-full max-w-[420px] mx-auto min-h-[520px] sm:min-h-[540px] flex items-center justify-center">
-          <AnimatePresence mode="popLayout" custom={exitDirection}>
-            {visibleCards
-              .slice()
-              .reverse()
-              .map(({ item, offset, key }) => {
-                const isFront = offset === 0;
-                return (
-                  <TinderCard
-                    key={key}
-                    item={item}
-                    index={(currentIndex + offset) % solutions.length}
-                    total={solutions.length}
-                    onSwipe={handleSwipe}
-                    isFront={isFront}
-                    stackOffset={offset}
-                    exitDirection={exitDirection}
-                  />
-                );
-              })}
-          </AnimatePresence>
+        {/* Category Filters */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+          {[
+            { id: 'all', label: 'Todas as Soluções' },
+            { id: 'core', label: 'Sistemas & SaaS Sob Medida' },
+            { id: 'ai', label: 'Agentes de IA & n8n' },
+            { id: 'mobile', label: 'Aplicativos Mobile' },
+            { id: 'growth', label: 'Dashboards, CRM & Funis' },
+          ].map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setFilter(cat.id as any)}
+              className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
+                filter === cat.id
+                  ? 'border-cyan-400/50 bg-cyan-500/10 text-cyan-300 shadow-[0_0_15px_rgba(0,245,212,0.2)]'
+                  : 'border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:text-white hover:border-white/20'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        {/* 3D Tilt Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+          {filteredSolutions.map((item, i) => (
+            <TiltCard key={item.id} item={item} index={i} />
+          ))}
         </div>
       </div>
     </section>

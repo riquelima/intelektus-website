@@ -10,7 +10,7 @@ const testimonials = [
     initials: 'RA',
     rating: 5,
     segment: 'Estética Automotiva',
-    color: '#6C63FF',
+    color: '#7048E8',
   },
   {
     quote: 'O sistema de agendamento reduziu 80% das faltas com lembretes automáticos. O robô no WhatsApp atende os clientes 24h e ainda agenda consultas sozinho. Incrível!',
@@ -19,7 +19,7 @@ const testimonials = [
     initials: 'CM',
     rating: 5,
     segment: 'Clínica',
-    color: '#A855F7',
+    color: '#00F5A0',
   },
   {
     quote: 'Precisávamos de um CRM personalizado para o nosso processo de vendas. A Intelektus entregou exatamente o que precisávamos, no prazo e com suporte impecável.',
@@ -28,7 +28,7 @@ const testimonials = [
     initials: 'PR',
     rating: 5,
     segment: 'Consultoria',
-    color: '#10B981',
+    color: '#00D4FF',
   },
   {
     quote: 'O sistema de pet shop que desenvolveram para a Sandy mudou tudo. Agendamento online, lembretes automáticos, controle de estoque... zero ligações desnecessárias!',
@@ -37,7 +37,7 @@ const testimonials = [
     initials: 'SM',
     rating: 5,
     segment: 'Pet Shop',
-    color: '#F59E0B',
+    color: '#FFB703',
   },
 ];
 
@@ -89,38 +89,36 @@ const TestimonialsSection = () => {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="py-16 relative overflow-hidden"
-      style={{ background: 'var(--bg-surface)' }}
+      className="py-24 sm:py-32 relative overflow-hidden bg-[#05060A] border-t border-white/[0.06]"
     >
-      <div className="section-divider absolute top-0 left-0 right-0" />
-
       {/* Ambient */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         style={{
-          width: '600px', height: '300px',
-          background: 'radial-gradient(ellipse, rgba(108,99,255,0.07) 0%, transparent 70%)',
-          filter: 'blur(50px)',
+          width: '700px', height: '350px',
+          background: 'radial-gradient(ellipse, rgba(112,72,232,0.09) 0%, transparent 70%)',
+          filter: 'blur(60px)',
         }}
       />
       <div className="absolute inset-0 dot-grid opacity-15 pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <div className="badge-chip mb-5 mx-auto inline-flex items-center gap-1.5">
-            <MaterialIcon name="star" size={13} color="#F59E0B" fill />
-            <span>Depoimentos</span>
+          <div className="badge-chip mb-4 mx-auto inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFB703] shadow-[0_0_8px_#FFB703]" />
+            <span>Validação de Clientes</span>
           </div>
           <h2
-            className="font-bold text-4xl md:text-5xl mb-4"
-            style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
+            className="font-bold text-3xl sm:text-5xl mb-4 text-white tracking-tight leading-tight"
           >
-            O que nossos{' '}
-            <span className="gradient-text">clientes dizem</span>
+            O que Nossos{' '}
+            <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+              Clientes Dizem
+            </span>
           </h2>
-          <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-            Empresas reais com resultados reais.
+          <p className="text-base sm:text-lg text-zinc-400 font-normal">
+            Empresas reais com resultados auditados e economia comprovada.
           </p>
         </div>
 

@@ -10,12 +10,13 @@ interface MobileDrawerProps {
 
 const menuItems = [
   { label: 'Soluções',         href: '#solucoes',        icon: 'layers',       num: '01', color: '#6C63FF' },
-  { label: 'Projetos',         href: '#projects',        icon: 'auto_awesome', num: '02', color: '#00D4FF' },
-  { label: 'Segmentos',        href: '#segments',        icon: 'domain',       num: '03', color: '#A855F7' },
-  { label: 'Como Trabalhamos', href: '#como-trabalhamos',icon: 'account_tree', num: '04', color: '#FF3CAC' },
-  { label: 'Cases de Sucesso', href: '#cases',           icon: 'trending_up',  num: '05', color: '#10B981' },
-  { label: 'Quem Somos',       href: '#quem-somos',      icon: 'person',       num: '06', color: '#F59E0B' },
-  { label: 'Contato',          href: '#contato',         icon: 'chat',         num: '07', color: '#EC4899' },
+  { label: 'Simulador ROI',    href: '#calculadora-roi', icon: 'calculate',    num: '02', color: '#10B981' },
+  { label: 'Projetos',         href: '#projects',        icon: 'auto_awesome', num: '03', color: '#00D4FF' },
+  { label: 'Segmentos',        href: '#segments',        icon: 'domain',       num: '04', color: '#A855F7' },
+  { label: 'Metodologia',      href: '#como-trabalhamos',icon: 'account_tree', num: '05', color: '#FF3CAC' },
+  { label: 'Cases de Sucesso', href: '#cases',           icon: 'trending_up',  num: '06', color: '#10B981' },
+  { label: 'Quem Somos',       href: '#quem-somos',      icon: 'person',       num: '07', color: '#F59E0B' },
+  { label: 'Contato',          href: '#contato',         icon: 'chat',         num: '08', color: '#EC4899' },
 ];
 
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, onNavigate }) => {

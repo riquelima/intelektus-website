@@ -4,6 +4,7 @@ import MobileDrawer from '@/components/MobileDrawer';
 import HeroSection from '@/components/HeroSection';
 import ParticleCanvas from '@/components/ParticleCanvas';
 import FeaturesSection from '@/components/FeaturesSection';
+import RoiCalculator from '@/components/RoiCalculator';
 import BenefitsSection from '@/components/BenefitsSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import CasesSection from '@/components/CasesSection';
@@ -48,7 +49,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-x-hidden bg-[#04040D]">
+    <div className="min-h-screen relative overflow-x-hidden bg-[#05060A]">
       {/* Barra de Progresso Cinética de Rolagem Padrão Mobile (Fixa no topo) */}
       <div 
         className="fixed top-0 left-0 right-0 h-[2.5px] z-50 pointer-events-none"
@@ -58,8 +59,8 @@ const Index = () => {
           className="h-full relative transition-all duration-75"
           style={{
             width: `${scrollProgress * 100}%`,
-            background: 'linear-gradient(90deg, #00F5D4 0%, #6C63FF 60%, #FF3CAC 100%)',
-            boxShadow: '0 0 12px rgba(0, 245, 212, 0.8), 0 0 20px rgba(108, 99, 255, 0.6)',
+            background: 'linear-gradient(90deg, #00F5A0 0%, #7048E8 60%, #FFB703 100%)',
+            boxShadow: '0 0 12px rgba(0, 245, 160, 0.8), 0 0 20px rgba(112, 72, 232, 0.6)',
           }}
         >
           {/* Gotícula brilhante na ponta do indicador */}
@@ -111,6 +112,9 @@ const Index = () => {
         <div id="solucoes">
           <FeaturesSection />
         </div>
+
+        {/* Calculadora de Retorno Sobre Investimento (ROI) e Eficiência */}
+        <RoiCalculator />
 
         {/* Benefícios — por que investir em sistema personalizado */}
         <BenefitsSection />

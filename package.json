@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/sync-jogo.mjs && vite",
+    "build": "node scripts/sync-jogo.mjs && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:jogo": "node scripts/sync-jogo.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import MaterialIcon from '@/components/ui/MaterialIcon';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ArrowUpRight, Terminal } from 'lucide-react';
 
 interface NavbarProps {
   isMenuOpen: boolean;
@@ -7,13 +8,24 @@ interface NavbarProps {
   onNavigate?: (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => void;
 }
 
+const NAV_LINKS = [
+  { label: 'Soluções', href: '#solucoes' },
+  { label: 'Simulador ROI', href: '#calculadora-roi' },
+  { label: 'Projetos', href: '#projects' },
+  { label: 'Segmentos', href: '#segments' },
+  { label: 'Metodologia', href: '#como-trabalhamos' },
+  { label: 'Cases', href: '#cases' },
+  { label: 'Quem Somos', href: '#quem-somos' },
+];
+
+const springTransition = { type: "spring" as const, stiffness: 300, damping: 28 };
+
 const Navbar: React.FC<NavbarProps> = ({ isMenuOpen, setIsMenuOpen, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -30,103 +42,122 @@ const Navbar: React.FC<NavbarProps> = ({ isMenuOpen, setIsMenuOpen, onNavigate }
     }
   };
 
-  const navLinks = [
-    { label: 'Soluções',         href: '#solucoes' },
-    { label: 'Projetos',         href: '#projects' },
-    { label: 'Segmentos',        href: '#segments' },
-    { label: 'Como Trabalhamos', href: '#como-trabalhamos' },
-    { label: 'Cases',            href: '#cases' },
-    { label: 'Quem Somos',       href: '#quem-somos' },
-  ];
-
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        padding: scrolled ? '10px 0' : '14px 0',
-        background: scrolled
-          ? 'rgba(4, 4, 13, 0.95)'
-          : 'rgba(4, 4, 13, 0.85)',
-        backdropFilter: 'blur(24px)',
-        WebkitBackdropFilter: 'blur(24px)',
-        borderBottom: scrolled ? '1px solid rgba(108,99,255,0.2)' : '1px solid rgba(255,255,255,0.06)',
-        boxShadow: scrolled ? '0 10px 35px rgba(0,0,0,0.6)' : 'none',
-      }}
-    >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-500 py-4 md:py-6">
+      {/* Floating Island Container */}
+      <motion.nav
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ ...springTransition, delay: 0.2 }}
+        className="relative mx-4 flex items-center gap-2 rounded-full border border-white/[0.08] bg-zinc-950/70 px-2 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl md:mx-auto md:gap-4 md:px-4"
+      >
+        {/* Specular Highlight no topo do vidro */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-          {/* Logo & Brand */}
-          <a href="/" className="flex items-center gap-2.5 sm:gap-3 group select-none cursor-pointer">
-            <img
-              src="/finalogo.png"
-              alt="Intelektus"
-              className="h-8 sm:h-9 w-auto object-contain transition-all duration-300 group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <span className="font-bold text-base sm:text-lg tracking-tight text-white">
-                Intelektus
-              </span>
-              <span className="text-[10px] text-gray-400 font-medium hidden sm:block">
-                Onde as ideias decolam
-              </span>
+        {/* Logo Original Rigorosamente Mantida */}
+        <a href="/" className="flex items-center gap-2 pl-2 pr-4 group select-none cursor-pointer">
+          <img
+            src="/finalogo.png"
+            alt="Intelektus"
+            className="h-8 sm:h-9 w-auto object-contain transition-all duration-300 group-hover:scale-105"
+          />
+          <span className="hidden text-sm font-semibold tracking-tight text-white sm:block">
+            Intelektus
+          </span>
+        </a>
+
+        {/* Desktop Links with 3D Hover Effect */}
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => (
+            <div
+              key={link.href}
+              className="relative"
+              style={{ perspective: '600px' }}
+              onMouseEnter={() => setHoveredLink(link.href)}
+              onMouseLeave={() => setHoveredLink(null)}
+            >
+              <motion.a
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className="relative z-10 block rounded-full px-4 py-2 text-[13px] font-medium text-zinc-400 transition-colors hover:text-white"
+                animate={{
+                  rotateX: hoveredLink === link.href ? -8 : 0,
+                  rotateY: hoveredLink === link.href ? 8 : 0,
+                  translateZ: hoveredLink === link.href ? 8 : 0,
+                }}
+                transition={{ type: "spring" as const, stiffness: 400, damping: 25 }}
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                {link.label}
+              </motion.a>
+
+              {/* Active/Hover Pill Indicator */}
+              {hoveredLink === link.href && (
+                <motion.div
+                  layoutId="active-nav-pill"
+                  className="absolute inset-0 rounded-full bg-white/[0.08]"
+                  transition={springTransition}
+                />
+              )}
             </div>
-          </a>
+          ))}
+        </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
+        {/* CTA Desktop */}
+        <a
+          href="#contato"
+          onClick={(e) => handleLinkClick(e, '#contato')}
+          className="group relative ml-2 hidden overflow-hidden rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-zinc-950 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] active:scale-95 md:inline-flex md:items-center md:gap-2"
+        >
+          <span>Iniciar Projeto</span>
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+        </a>
+
+        {/* Mobile Toggle */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 hover:bg-white/5 hover:text-white md:hidden"
+          aria-label="Abrir menu de navegação"
+        >
+          {isMenuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+        </button>
+      </motion.nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute left-4 right-4 top-20 z-40 flex flex-col gap-2 rounded-2xl border border-white/10 bg-zinc-950/95 p-4 shadow-2xl backdrop-blur-xl md:hidden"
+          >
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="text-sm font-medium transition-all duration-200 relative group/link"
-                style={{ color: 'var(--text-secondary)' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+                onClick={(e) => {
+                  handleLinkClick(e, link.href);
+                  setIsMenuOpen(false);
+                }}
+                className="rounded-xl px-4 py-3 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {link.label}
-                {/* Underline animado */}
-                <span
-                  className="absolute -bottom-1 left-0 h-0.5 w-0 group-hover/link:w-full transition-all duration-300 rounded-full"
-                  style={{ background: 'linear-gradient(90deg, #6C63FF, #FF3CAC)' }}
-                />
               </a>
             ))}
-          </div>
-
-          {/* CTA Desktop + Mobile Hamburger Toggle */}
-          <div className="flex items-center gap-3">
             <a
               href="#contato"
-              onClick={(e) => handleLinkClick(e, '#contato')}
-              className="hidden md:inline-flex items-center gap-2 btn-glow text-white text-sm font-bold px-5 py-2.5 rounded-xl cursor-pointer"
-            >
-              <MaterialIcon name="bolt" size={16} fill />
-              Solicitar Orçamento
-            </a>
-
-            {/* Mobile Animated Hamburger Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2.5 rounded-xl transition-all duration-300 cursor-pointer shadow-lg active:scale-90 flex items-center justify-center"
-              style={{
-                color: '#FFFFFF',
-                background: isMenuOpen ? 'rgba(108,99,255,0.25)' : 'rgba(13,13,30,0.85)',
-                border: isMenuOpen ? '1px solid rgba(108,99,255,0.6)' : '1px solid rgba(108,99,255,0.25)',
-                boxShadow: isMenuOpen ? '0 0 20px rgba(108,99,255,0.4)' : 'none',
+              onClick={(e) => {
+                handleLinkClick(e, '#contato');
+                setIsMenuOpen(false);
               }}
-              aria-label="Abrir menu de navegação"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-zinc-950"
             >
-              {isMenuOpen ? (
-                <MaterialIcon name="close" size={22} className="text-[#FF3CAC]" />
-              ) : (
-                <MaterialIcon name="menu" size={22} className="text-white" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
+              Iniciar Projeto <ArrowUpRight size={16} strokeWidth={2} />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

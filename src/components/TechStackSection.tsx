@@ -1,119 +1,61 @@
-
 import { useEffect, useRef } from 'react';
-import MaterialIcon from '@/components/ui/MaterialIcon';
+import { Code2, Database, Cpu, Cloud, TestTube, Link2, BarChart3, Wrench } from 'lucide-react';
 
-// Stacks extraídas diretamente de https://www.henriquelima.social/ — Skills & Tools
 const techCategories = [
   {
     label: 'Linguagens',
-    color: '#6C63FF',
-    items: [
-      { name: 'JavaScript', color: '#F7DF1E' },
-      { name: 'TypeScript', color: '#3178C6' },
-      { name: 'Python',     color: '#3776AB' },
-      { name: 'SQL',        color: '#336791' },
-      { name: 'JSON',       color: '#FFFFFF' },
-    ],
+    icon: <Code2 size={14} strokeWidth={1.5} />,
+    color: '#7048E8',
+    items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'JSON'],
   },
   {
     label: 'Frontend & Frameworks',
-    color: '#FF3CAC',
-    items: [
-      { name: 'React',          color: '#61DAFB' },
-      { name: 'Next.js',        color: '#FFFFFF' },
-      { name: 'Node.js',        color: '#68A063' },
-      { name: 'Tailwind CSS',   color: '#38BDF8' },
-      { name: 'TypeScript',     color: '#3178C6' },
-    ],
-  },
-  {
-    label: 'Banco de Dados',
-    color: '#10B981',
-    items: [
-      { name: 'PostgreSQL',          color: '#336791' },
-      { name: 'Supabase',            color: '#3ECF8E' },
-      { name: 'Redis',               color: '#FF4438' },
-      { name: 'Relational Databases',color: '#A855F7' },
-      { name: 'Data Modeling',       color: '#F59E0B' },
-    ],
-  },
-  {
-    label: 'Automação & IA',
-    color: '#F59E0B',
-    items: [
-      { name: 'n8n',            color: '#FF6D5A' },
-      { name: 'OpenAI / GPT',   color: '#10A37F' },
-      { name: 'Anthropic',      color: '#D4A27F' },
-      { name: 'WhatsApp API',   color: '#25D366' },
-      { name: 'Evolution API',  color: '#25D366' },
-      { name: 'Webhooks',       color: '#A855F7' },
-      { name: 'Bot Development',color: '#6C63FF' },
-      { name: 'Chatbot Flows',  color: '#FF3CAC' },
-    ],
-  },
-  {
-    label: 'QA & Testes',
-    color: '#A855F7',
-    items: [
-      { name: 'E2E Testing',    color: '#A855F7' },
-      { name: 'Cypress',        color: '#6CD163' },
-      { name: 'Selenium',       color: '#43B02A' },
-      { name: 'Postman',        color: '#FF6C37' },
-      { name: 'API Testing',    color: '#6C63FF' },
-      { name: 'Jira',           color: '#0052CC' },
-    ],
-  },
-  {
-    label: 'DevOps & Cloud',
+    icon: <Cpu size={14} strokeWidth={1.5} />,
     color: '#00D4FF',
-    items: [
-      { name: 'Docker',   color: '#2496ED' },
-      { name: 'AWS',      color: '#FF9900' },
-      { name: 'Vercel',   color: '#FFFFFF' },
-      { name: 'GitHub',   color: '#FFFFFF' },
-      { name: 'CI/CD',    color: '#10B981' },
-    ],
+    items: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'Vite'],
   },
   {
-    label: 'Integrações & APIs',
-    color: '#EC4899',
-    items: [
-      { name: 'REST APIs',          color: '#6C63FF' },
-      { name: 'API Integration',    color: '#FF3CAC' },
-      { name: 'Google Sheets API',  color: '#0F9D58' },
-      { name: 'System Integration', color: '#3B82F6' },
-      { name: 'Order Management',   color: '#F59E0B' },
-      { name: 'Billing Systems',    color: '#EC4899' },
-    ],
+    label: 'Banco de Dados & Cache',
+    icon: <Database size={14} strokeWidth={1.5} />,
+    color: '#00F5A0',
+    items: ['PostgreSQL', 'Supabase', 'Redis', 'Prisma', 'Data Modeling'],
   },
   {
-    label: 'Ferramentas & Métodos',
-    color: '#3B82F6',
-    items: [
-      { name: 'Dashboards',     color: '#6C63FF' },
-      { name: 'KPI Development',color: '#F59E0B' },
-      { name: 'Data Extraction',color: '#10B981' },
-      { name: 'Log Analysis',   color: '#A855F7' },
-      { name: 'Root Cause Analysis', color: '#EF4444' },
-      { name: 'SLA Monitoring', color: '#00D4FF' },
-    ],
+    label: 'Automação & Agentes IA',
+    icon: <Wrench size={14} strokeWidth={1.5} />,
+    color: '#FFB703',
+    items: ['n8n', 'OpenAI / GPT-4', 'Anthropic Claude', 'WhatsApp Cloud API', 'Webhooks'],
+  },
+  {
+    label: 'QA & Testes E2E',
+    icon: <TestTube size={14} strokeWidth={1.5} />,
+    color: '#7048E8',
+    items: ['Cypress', 'Selenium', 'Postman', 'E2E Testing', 'Jira'],
+  },
+  {
+    label: 'DevOps & Nuvem',
+    icon: <Cloud size={14} strokeWidth={1.5} />,
+    color: '#00F5A0',
+    items: ['Docker', 'AWS', 'Vercel', 'GitHub Actions', 'CI/CD'],
+  },
+  {
+    label: 'Integrações & Pagamentos',
+    icon: <Link2 size={14} strokeWidth={1.5} />,
+    color: '#00D4FF',
+    items: ['REST APIs', 'GraphQL', 'PIX Dinâmico', 'Stripe', 'Asaas / Mercado Pago'],
+  },
+  {
+    label: 'Telemetria & Observabilidade',
+    icon: <BarChart3 size={14} strokeWidth={1.5} />,
+    color: '#FFB703',
+    items: ['Dashboards BI', 'KPI Development', 'Data Extraction', 'Log Analysis', 'SLA Monitoring'],
   },
 ];
 
-// Gerar 3 linhas de marquee com itens misturados de todas as categorias
 const allItems = techCategories.flatMap(cat =>
-  cat.items.map(item => ({ ...item, catColor: cat.color }))
+  cat.items.map(item => ({ name: item, color: cat.color }))
 );
-// Embaralhar um pouco para misturar categorias nas linhas
-const shuffle = <T,>(arr: T[]): T[] => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-// Usar seed determinístico para SSR compat — pegamos sequências fixas
+
 const row1 = [...allItems, ...allItems];
 const row2 = [...allItems.slice(15), ...allItems.slice(0, 15), ...allItems.slice(15), ...allItems.slice(0, 15)];
 const row3 = [...allItems.slice(28), ...allItems.slice(0, 28), ...allItems.slice(28), ...allItems.slice(0, 28)];
@@ -128,7 +70,7 @@ const MarqueeRow = ({
   direction?: 'left' | 'right';
 }) => (
   <div
-    className="flex gap-2.5 mb-2.5"
+    className="flex gap-3 mb-3"
     style={{
       animation: `${direction === 'left' ? 'marquee-left' : 'marquee-right'} ${speed}s linear infinite`,
       width: 'max-content',
@@ -137,28 +79,13 @@ const MarqueeRow = ({
     {items.map((tech, i) => (
       <div
         key={i}
-        className="flex items-center gap-2 px-3.5 py-2 rounded-xl flex-shrink-0 transition-all duration-200 cursor-default group"
-        style={{
-          background: 'rgba(13,13,30,0.9)',
-          border: `1px solid rgba(108,99,255,0.14)`,
-          backdropFilter: 'blur(12px)',
-        }}
-        onMouseEnter={e => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.borderColor = `${tech.color}55`;
-          el.style.boxShadow = `0 0 14px ${tech.color}20`;
-        }}
-        onMouseLeave={e => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.borderColor = 'rgba(108,99,255,0.14)';
-          el.style.boxShadow = 'none';
-        }}
+        className="group flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-2.5 backdrop-blur-sm transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.05]"
       >
         <span
-          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-          style={{ background: tech.color, boxShadow: `0 0 6px ${tech.color}` }}
+          className="h-1.5 w-1.5 rounded-full flex-shrink-0 transition-shadow duration-300 group-hover:shadow-[0_0_8px_currentColor]"
+          style={{ backgroundColor: tech.color, color: tech.color }}
         />
-        <span className="text-sm font-medium whitespace-nowrap" style={{ color: 'var(--text-secondary)' }}>
+        <span className="text-sm font-medium whitespace-nowrap text-zinc-400 transition-colors group-hover:text-white">
           {tech.name}
         </span>
       </div>
@@ -191,80 +118,64 @@ const TechStackSection = () => {
     <section
       id="tecnologias"
       ref={sectionRef}
-      className="py-14 relative overflow-hidden"
-      style={{ background: 'transparent' }}
+      className="relative border-t border-white/[0.06] bg-[#05060A] py-24 sm:py-32 overflow-hidden"
     >
-      <div className="section-divider absolute top-0 left-0 right-0" />
+      {/* Ambient Lighting */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 h-[450px] w-[750px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7048E8]/[0.05] blur-[140px]" />
+      </div>
 
-      {/* Background */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-        style={{
-          width: '700px', height: '350px',
-          background: 'radial-gradient(ellipse, rgba(108,99,255,0.07) 0%, transparent 70%)',
-          filter: 'blur(60px)',
-        }}
-      />
-      <div className="absolute inset-0 dot-grid opacity-12 pointer-events-none" />
-
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <div className="badge-chip mb-5 mx-auto inline-flex items-center gap-1.5">
-            <MaterialIcon name="code" size={14} color="#6C63FF" />
-            <span>Stack Tecnológica</span>
-          </div>
-          <h2
-            className="font-bold text-3xl md:text-4xl mb-4"
-            style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
-          >
-            Tecnologias que{' '}
-            <span className="gradient-text">dominamos</span>
+        <div className="mx-auto max-w-3xl text-center mb-16 reveal">
+          <span className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#00F5A0]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00F5A0] shadow-[0_0_8px_#00F5A0]" />
+            Ecossistema Moderno & Homologado
+          </span>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl mb-5 leading-tight">
+            Stack de Alta Performance:{' '}
+            <span className="bg-gradient-to-r from-[#00F5A0] via-cyan-300 to-[#C4B5FD] bg-clip-text text-transparent">
+              Tecnologias que Dominamos
+            </span>
           </h2>
-          <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-            Mais de 40 tecnologias e ferramentas em uso real — do frontend ao cloud, da IA à automação.
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal">
+            Mais de 40 tecnologias e ferramentas em produção contínua — do frontend ultra-veloz à nuvem escalável e orquestrações de IA.
           </p>
         </div>
 
-        {/* Category pills — grid de categorias */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-10 reveal">
+        {/* Category Pills */}
+        <div className="flex flex-wrap justify-center gap-3 mb-14 reveal">
           {techCategories.map((cat) => (
             <span
               key={cat.label}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-mono font-semibold transition-all duration-300 hover:bg-white/[0.05]"
               style={{
-                background: `${cat.color}12`,
-                border: `1px solid ${cat.color}35`,
+                borderColor: `${cat.color}35`,
                 color: cat.color,
+                background: `${cat.color}0E`,
               }}
             >
-              <span className="w-1.5 h-1.5 rounded-full" style={{ background: cat.color }} />
+              {cat.icon}
               {cat.label}
             </span>
           ))}
         </div>
 
-        {/* Marquee 3 linhas */}
+        {/* Marquee Rows */}
         <div className="relative reveal" style={{ overflow: 'hidden' }}>
-          {/* Fade masks laterais */}
-          <div
-            className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none"
-            style={{ background: 'linear-gradient(to right, var(--bg-primary), transparent)' }}
-          />
-          <div
-            className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none"
-            style={{ background: 'linear-gradient(to left, var(--bg-primary), transparent)' }}
-          />
+          {/* Fade Masks */}
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-16 sm:w-32 bg-gradient-to-r from-[#05060A] to-transparent" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-16 sm:w-32 bg-gradient-to-l from-[#05060A] to-transparent" />
 
-          <MarqueeRow items={row1} speed={40} direction="left"  />
-          <MarqueeRow items={row2} speed={55} direction="right" />
-          <MarqueeRow items={row3} speed={35} direction="left"  />
+          <MarqueeRow items={row1} speed={45} direction="left" />
+          <MarqueeRow items={row2} speed={60} direction="right" />
+          <MarqueeRow items={row3} speed={40} direction="left" />
         </div>
 
-        {/* Note */}
-        <div className="flex items-center justify-center gap-2 mt-8 reveal">
-          <MaterialIcon name="bolt" size={14} color="#6C63FF" />
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+        {/* Footer Note */}
+        <div className="mt-12 flex items-center justify-center gap-2 reveal">
+          <Wrench size={14} className="text-cyan-400" strokeWidth={1.5} />
+          <p className="text-sm text-zinc-500">
             + Outras tecnologias conforme a necessidade do projeto
           </p>
         </div>

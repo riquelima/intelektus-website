@@ -27,7 +27,7 @@ const ParticleCanvas = () => {
       vy: (Math.random() - 0.5) * 0.4,
       r: Math.random() * 1.8 + 0.4,
       alpha: Math.random() * 0.4 + 0.15,
-      hue: Math.random() > 0.6 ? 310 : 247, // roxo ou plasma
+      hue: Math.random() > 0.5 ? 160 : 257, // 160 mint ou 257 hyper-violet
     }));
 
     const draw = () => {
@@ -66,7 +66,7 @@ const ParticleCanvas = () => {
         /* Desenhar ponto */
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 100%, 70%, ${p.alpha})`;
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 68%, ${p.alpha})`;
         ctx.fill();
       });
 
@@ -81,7 +81,7 @@ const ParticleCanvas = () => {
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             const alpha = (1 - d / 100) * 0.16;
-            ctx.strokeStyle = `rgba(108,99,255,${alpha})`;
+            ctx.strokeStyle = `rgba(112, 72, 232, ${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
