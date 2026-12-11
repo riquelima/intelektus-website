@@ -139,16 +139,16 @@ const LegalLayout: React.FC<LegalLayoutProps> = ({
           {/* Identificação resumida da Controladora */}
           <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-6 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-              <dt className="font-mono uppercase tracking-wider text-zinc-500">Controladora / Marca</dt>
-              <dd className="mt-1 font-semibold text-white">Intelektus Soluções Tecnológicas</dd>
+              <dt className="font-mono uppercase tracking-wider text-zinc-500">Razão Social · Fantasia</dt>
+              <dd className="mt-1 font-semibold text-white">66.546.569 HENRIQUE SOUZA LIMA (INTELEKTUS)</dd>
             </div>
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-              <dt className="font-mono uppercase tracking-wider text-zinc-500">Domínio Oficial</dt>
-              <dd className="mt-1 font-semibold text-[#00F5A0]">https://www.intelektus.com.br</dd>
+              <dt className="font-mono uppercase tracking-wider text-zinc-500">CNPJ · App Verificado</dt>
+              <dd className="mt-1 font-semibold text-white">66.546.569/0001-65 · App Intelektus</dd>
             </div>
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-              <dt className="font-mono uppercase tracking-wider text-zinc-500">Encarregado (DPO)</dt>
-              <dd className="mt-1 font-semibold text-white break-all">henrique.souza.lima@outlook.com</dd>
+              <dt className="font-mono uppercase tracking-wider text-zinc-500">Domínio &amp; DPO (E-mail)</dt>
+              <dd className="mt-1 font-semibold text-[#00F5A0] break-all">henrique.souza.lima@outlook.com</dd>
             </div>
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
               <dt className="font-mono uppercase tracking-wider text-zinc-500">Sede Operacional</dt>

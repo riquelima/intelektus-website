@@ -33,7 +33,7 @@ const ROUTES = [
     canonical: "https://www.intelektus.com.br/privacidade",
     title: "Política de Privacidade e Proteção de Dados | Intelektus",
     description:
-      "Política de Privacidade da Intelektus em conformidade com a LGPD (Lei 13.709/2018) e a Google API Services User Data Policy (Limited Use). Detalhamento de coleta, uso, APIs Google OAuth, segurança e exclusão de dados.",
+      "Política de Privacidade de 66.546.569 HENRIQUE SOUZA LIMA (INTELEKTUS, CNPJ 66.546.569/0001-65) em conformidade com a LGPD e Google API Services User Data Policy (Limited Use) para Login Google, Google Sheets e Google Drive.",
   },
   {
     route: "/termos",
@@ -41,7 +41,7 @@ const ROUTES = [
     canonical: "https://www.intelektus.com.br/termos",
     title: "Termos e Condições Gerais de Uso | Intelektus",
     description:
-      "Termos de Uso dos sistemas web, automações n8n, agentes de IA e integrações Google OAuth da Intelektus. Regras de uso aceitável, propriedade intelectual, SLA e responsabilidades.",
+      "Termos de Uso do site e do aplicativo Intelektus (66.546.569 HENRIQUE SOUZA LIMA, CNPJ 66.546.569/0001-65), incluindo integrações Google Login, Google Sheets e Google Drive.",
   },
 ];
 

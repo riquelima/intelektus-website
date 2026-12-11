@@ -4,18 +4,18 @@ import { AlertTriangle, CheckCircle2, ExternalLink, Scale, ShieldCheck } from 'l
 import LegalLayout, { TocItem } from '@/components/LegalLayout';
 
 const TOC: TocItem[] = [
-  { id: 'aceitacao', label: '1. Aceitação e Objeto' },
-  { id: 'servicos', label: '2. Serviços e Aplicações Abrangidas' },
-  { id: 'elegibilidade', label: '3. Elegibilidade e Conta de Acesso' },
-  { id: 'integracoes-google', label: '4. Integrações Google e Terceiros' },
+  { id: 'aceitacao', label: '1. Aceitação e Partes' },
+  { id: 'servicos', label: '2. Escopo do Site e App Intelektus' },
+  { id: 'elegibilidade', label: '3. Elegibilidade e Credenciais' },
+  { id: 'integracoes-google', label: '4. Integrações Google (Login, Sheets, Drive)' },
   { id: 'propriedade-intelectual', label: '5. Propriedade Intelectual' },
-  { id: 'uso-aceitavel', label: '6. Condutas Proibidas e Uso Aceitável' },
+  { id: 'uso-aceitavel', label: '6. Uso Aceitável e Condutas Proibidas' },
   { id: 'ia-automacoes', label: '7. Recursos de IA e Automações' },
   { id: 'comercial', label: '8. Orçamentos, Contratos e SLA' },
   { id: 'privacidade-link', label: '9. Privacidade e Proteção de Dados' },
   { id: 'responsabilidade', label: '10. Garantias e Limitação de Responsabilidade' },
   { id: 'rescisao-alteracoes', label: '11. Suspensão, Encerramento e Atualizações' },
-  { id: 'foro', label: '12. Legislação, Contato e Foro' },
+  { id: 'foro', label: '12. CNPJ, Contato Oficial e Foro' },
 ];
 
 const SectionCard: React.FC<{ id: string; title: string; children: React.ReactNode }> = ({
@@ -38,10 +38,10 @@ const Termos: React.FC = () => {
   return (
     <LegalLayout
       activePage="termos"
-      badge="Termos de Uso · Condições Gerais"
+      badge="Termos de Uso · App Intelektus"
       title="Termos e Condições Gerais de Uso"
-      subtitle="Estas condições regulam o acesso e a utilização do site institucional da Intelektus, de seus painéis web, aplicativos corporativos, automações, agentes de IA e integrações autorizadas via Google OAuth."
-      version="Versão 2.0"
+      subtitle="Estes Termos regulam o acesso ao site oficial e o uso do aplicativo Intelektus (66.546.569 HENRIQUE SOUZA LIMA, CNPJ 66.546.569/0001-65), incluindo suas funcionalidades conectadas via Google OAuth (Login de E-mail, Google Sheets e Google Drive)."
+      version="Versão 2.1"
       updatedAt="11 de dezembro de 2026"
       toc={TOC}
     >
@@ -50,10 +50,10 @@ const Termos: React.FC = () => {
         <div className="rounded-2xl border border-[#7048E8]/30 bg-[#7048E8]/[0.08] p-5">
           <div className="mb-2 flex items-center gap-2 text-sm font-bold text-[#C4B5FD]">
             <Scale className="h-4 w-4 shrink-0" />
-            <span>Transparência Contratual e Uso Licenciado</span>
+            <span>Transparência Contratual e CNPJ Verificado</span>
           </div>
           <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
-            O acesso ao portal institucional é gratuito. Sistemas sob medida contratados por empresas contam com contrato específico de cessão ou licenciamento de código-fonte proprietário.
+            Operado formalmente por <strong>66.546.569 HENRIQUE SOUZA LIMA</strong> (nome fantasia <strong>INTELEKTUS</strong>, CNPJ <strong>66.546.569/0001-65</strong>). Projetos sob medida contam com contrato específico de cessão ou licenciamento.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ const Termos: React.FC = () => {
             <span>Conformidade com Privacidade e OAuth</span>
           </div>
           <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
-            Toda conexão com Contas Google é opcional, depende do seu consentimento explícito e segue rigorosamente nossa{' '}
+            O acesso às permissões de Login/E-mail, Google Sheets e Google Drive depende de consentimento explícito e segue nossa{' '}
             <Link to="/privacidade" className="underline underline-offset-4">
               Política de Privacidade
             </Link>.
@@ -71,45 +71,47 @@ const Termos: React.FC = () => {
         </div>
       </div>
 
-      {/* 1. Aceitação e Objeto */}
-      <SectionCard id="aceitacao" title="1. Aceitação e Objeto">
+      {/* 1. Aceitação e Partes */}
+      <SectionCard id="aceitacao" title="1. Aceitação e Identificação das Partes">
         <p>
-          Ao acessar o domínio{' '}
+          Estes Termos e Condições Gerais de Uso regem a relação entre você (&ldquo;Usuário&rdquo;) e a empresa{' '}
+          <strong>66.546.569 HENRIQUE SOUZA LIMA</strong>, nome fantasia <strong>INTELEKTUS</strong>, inscrita no{' '}
+          <strong>CNPJ nº 66.546.569/0001-65</strong>, sediada em Salvador, Bahia, Brasil, operadora do domínio{' '}
           <a href="https://www.intelektus.com.br" className="text-[#00F5A0] underline underline-offset-4">
             https://www.intelektus.com.br
-          </a>
-          , preencher formulários de diagnóstico, autenticar-se em aplicações mantidas pela <strong>Intelektus</strong> ou conectar sua Conta Google a qualquer fluxo ou sistema por nós operado, você concorda integralmente com estes Termos e Condições Gerais de Uso e com a nossa{' '}
-          <Link to="/privacidade" className="text-[#00F5A0] underline underline-offset-4">
-            Política de Privacidade
-          </Link>.
+          </a>{' '}
+          e do aplicativo <strong>Intelektus</strong>.
         </p>
         <p>
-          Caso não concorde com qualquer disposição destes Termos, você não deve utilizar as aplicações, integrações OAuth ou formulários disponibilizados pela Intelektus.
+          Ao navegar no site, solicitar diagnóstico comercial ou autenticar-se no aplicativo <strong>Intelektus</strong> conectando sua Conta Google, você concorda integralmente com estes Termos e com a nossa{' '}
+          <Link to="/privacidade" className="text-[#00F5A0] underline underline-offset-4">
+            Política de Privacidade
+          </Link>. Caso não concorde, interrompa o uso do site e desconecte eventuais integrações.
         </p>
       </SectionCard>
 
-      {/* 2. Serviços e Aplicações */}
-      <SectionCard id="servicos" title="2. Escopo dos Serviços e Aplicações Abrangidas">
+      {/* 2. Escopo */}
+      <SectionCard id="servicos" title="2. Escopo do Site e do Aplicativo Intelektus">
         <p>
-          Estes Termos regulam:
+          Estes Termos abrangem:
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Site Institucional e Simuladores:</strong> apresentação de portfólio, estudos de caso, estimativas informativas de retorno sobre investimento (ROI) e canais de diagnóstico comercial;</li>
-          <li><strong>Sistemas Web, Painéis e Apps Corporativos:</strong> plataformas de gestão, agendamento, CRM, dashboards executivos e portais desenvolvidos pela Intelektus;</li>
-          <li><strong>Orquestrações e Automações Empresariais:</strong> pipelines em n8n, conectores via webhooks e integrações com APIs oficiais (como WhatsApp Cloud API e Google Workspace APIs);</li>
-          <li><strong>Agentes de Inteligência Artificial:</strong> assistentes conversacionais e fluxos automatizados configurados conforme as diretrizes de negócio do cliente contratante.</li>
+          <li><strong>Portal Institucional e Diagnóstico:</strong> apresentação de serviços, casos de sucesso, simuladores informativos de retorno sobre investimento (ROI) e formulário de contato;</li>
+          <li><strong>Aplicativo e Sistemas Intelektus:</strong> plataformas web, painéis gerenciais e módulos conectados que utilizam autenticação de usuário via <strong>Google Login (E-mail e Perfil)</strong>;</li>
+          <li><strong>Integrações Google Workspace e Automações:</strong> sincronização, leitura e gravação autorizada de dados em planilhas do <strong>Google Sheets</strong> e gerenciamento autorizado de arquivos vinculados no <strong>Google Drive</strong>;</li>
+          <li><strong>Serviços Sob Medida Contratados:</strong> sistemas web, aplicativos, pipelines n8n e agentes de IA desenvolvidos para clientes corporativos conforme proposta e contrato específicos.</li>
         </ul>
       </SectionCard>
 
-      {/* 3. Elegibilidade e Conta */}
+      {/* 3. Elegibilidade e Credenciais */}
       <SectionCard id="elegibilidade" title="3. Elegibilidade, Cadastro e Segurança de Credenciais">
         <p>
-          Os serviços da Intelektus destinam-se exclusivamente a pessoas capazes nos termos da legislação civil brasileira (maiores de 18 anos) e pessoas jurídicas representadas por prepostos autorizados.
+          Os serviços destinam-se exclusivamente a maiores de 18 (dezoito) anos com plena capacidade civil ou representantes legais de pessoas jurídicas.
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Veracidade das Informações:</strong> você compromete-se a fornecer dados verdadeiros, completos e atualizados ao solicitar diagnósticos ou criar credenciais de acesso;</li>
-          <li><strong>Guarda de Credenciais:</strong> usuários com acesso a áreas administrativas ou sistemas conectados são responsáveis pelo sigilo de suas senhas, tokens e sessões autenticadas;</li>
-          <li><strong>Notificação de Acesso Indevido:</strong> qualquer suspeita de comprometimento de conta ou uso não autorizado deve ser comunicada imediatamente pelo e-mail{' '}
+          <li><strong>Veracidade Cadastral:</strong> o Usuário compromete-se a informar dados exatos e legítimos em formulários e cadastros;</li>
+          <li><strong>Responsabilidade pela Conta:</strong> você é responsável por manter a confidencialidade dos dispositivos e sessões autenticadas com seu login Google ou senha administrativa;</li>
+          <li><strong>Comunicação de Incidentes:</strong> qualquer suspeita de uso não autorizado deve ser reportada imediatamente para{' '}
             <a href="mailto:henrique.souza.lima@outlook.com" className="text-[#00F5A0] underline underline-offset-4">
               henrique.souza.lima@outlook.com
             </a>.
@@ -117,20 +119,20 @@ const Termos: React.FC = () => {
         </ul>
       </SectionCard>
 
-      {/* 4. Integrações Google e Terceiros */}
-      <SectionCard id="integracoes-google" title="4. Integrações com Contas Google (OAuth 2.0) e Serviços de Terceiros">
+      {/* 4. Integrações Google */}
+      <SectionCard id="integracoes-google" title="4. Integrações com Google OAuth (Login de E-mail, Google Sheets e Google Drive)">
         <p>
-          Determinadas funcionalidades e fluxos de automação operados pela Intelektus oferecem conexão opcional com serviços de terceiros, incluindo APIs do Google (como Google Sign-In, Google Calendar, Gmail, Google Drive, Google Sheets e Google Contacts) mediante autenticação via protocolo <strong>Google OAuth 2.0</strong>.
+          O aplicativo <strong>Intelektus</strong> utiliza o protocolo padrão <strong>Google OAuth 2.0</strong> para autenticar usuários por meio do <strong>Login de e-mail Google</strong> e, mediante consentimento explícito na tela oficial do Google, integrar-se ao <strong>Google Sheets</strong> e ao <strong>Google Drive</strong>.
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Autorização Voluntária e Escopo Mínimo:</strong> nenhuma integração com a sua Conta Google é ativada sem sua aprovação prévia e explícita na tela de consentimento oficial do Google;</li>
-          <li><strong>Conformidade com os Termos do Google:</strong> ao conectar sua Conta Google, você reconhece que o tráfego e tratamento dos respectivos dados observam estes Termos, a{' '}
-            <Link to="/privacidade" className="text-[#00F5A0] underline underline-offset-4">
-              Política de Privacidade da Intelektus
-            </Link>{' '}
-            e a <em>Google API Services User Data Policy</em> (incluindo os requisitos de <em>Limited Use</em>);
+          <li><strong>Permissão Voluntária e Granular:</strong> nenhum acesso às suas planilhas no Google Sheets ou arquivos no Google Drive é realizado sem autorização prévia e explícita do titular na tela de consentimento do Google;</li>
+          <li><strong>Responsabilidade sobre Arquivos Autorizados:</strong> o Usuário declara possuir autorização legítima para ler, exportar ou gravar informações nas planilhas e pastas do Google Drive conectadas ao aplicativo;</li>
+          <li><strong>Adesão à Política do Google:</strong> o tratamento de qualquer dado recebido das APIs do Google segue integralmente a <em>Google API Services User Data Policy</em> (incluindo os requisitos de <em>Limited Use</em>), detalhada na Seção 4 da nossa{' '}
+            <Link to="/privacidade#google-api" className="text-[#00F5A0] underline underline-offset-4">
+              Política de Privacidade
+            </Link>;
           </li>
-          <li><strong>Direito de Revogação Imediata:</strong> você pode desconectar o aplicativo a qualquer momento diretamente em{' '}
+          <li><strong>Revogação a Qualquer Momento:</strong> você pode encerrar a conexão do aplicativo <strong>Intelektus</strong> instantaneamente em{' '}
             <a
               href="https://myaccount.google.com/permissions"
               target="_blank"
@@ -139,34 +141,34 @@ const Termos: React.FC = () => {
             >
               https://myaccount.google.com/permissions
               <ExternalLink className="h-3 w-3" />
-            </a>, interrompendo imediatamente qualquer sincronização futura;
+            </a>;
           </li>
-          <li><strong>Indisponibilidade de APIs Externas:</strong> a Intelektus não controla nem responde por alterações de política, limites de cota ou indisponibilidades temporárias promovidas por provedores terceiros (Google, Meta, operadoras ou provedores de nuvem).</li>
+          <li><strong>Limites de Serviços Terceiros:</strong> a Intelektus não se responsabiliza por interrupções, limites de cota ou alterações unilaterais aplicadas pelo Google ou por provedores externos de nuvem.</li>
         </ul>
       </SectionCard>
 
       {/* 5. Propriedade Intelectual */}
       <SectionCard id="propriedade-intelectual" title="5. Propriedade Intelectual e Código Proprietário">
         <p>
-          Todo o conteúdo exibido no site <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">www.intelektus.com.br</code> — incluindo marca, logotipo, layout, animações, modelos 3D, textos, ilustrações e código-fonte institucional — pertence exclusivamente à Intelektus ou a seus respectivos licenciantes, sendo protegido pela legislação brasileira e tratados internacionais de propriedade intelectual.
+          A marca <strong>Intelektus</strong>, logotipo, identidade visual, código-fonte institucional, componentes, textos e materiais gráficos do site pertencem à <strong>66.546.569 HENRIQUE SOUZA LIMA</strong> ou a seus licenciantes.
         </p>
         <p>
-          <strong>Projetos Sob Medida Contratados:</strong> quando uma empresa contrata a Intelektus para o desenvolvimento de um sistema exclusivo sob medida, a titularidade, transferência de código-fonte, repositórios e licenciamento do software entregue passam a seguir os termos específicos da proposta comercial e do contrato de desenvolvimento firmado entre as partes.
+          <strong>Sistemas Desenvolvidos Sob Medida:</strong> para projetos contratados especificamente por empresas clientes, as regras de titularidade, entrega de repositórios e cessão ou licenciamento do código-fonte são regidas pelo respectivo contrato comercial firmado entre as partes. Todos os arquivos, planilhas e documentos mantidos pelo Usuário no seu próprio Google Drive ou Google Sheets permanecem de titularidade exclusiva do Usuário ou de sua empresa.
         </p>
       </SectionCard>
 
       {/* 6. Uso Aceitável */}
       <SectionCard id="uso-aceitavel" title="6. Política de Uso Aceitável e Condutas Proibidas">
         <p>
-          Ao acessar nossos sites, sistemas ou fluxos de automação, é expressamente vedado:
+          Ao utilizar o site ou o aplicativo <strong>Intelektus</strong>, é estritamente proibido:
         </p>
         <ul className="space-y-2">
           {[
-            'Utilizar automações, disparos de WhatsApp, e-mails ou webhooks conectados à plataforma para prática de spam, phishing, assédio ou envio de comunicações em massa não autorizadas pelos destinatários;',
-            'Tratar dados de terceiros por meio dos sistemas desenvolvidos em desacordo com a LGPD (Lei nº 13.709/2018) ou sem base legal válida;',
-            'Tentar contornar controles de autenticação, explorar vulnerabilidades, realizar engenharia reversa não autorizada, raspagem abusiva (scraping) ou ataques de negação de serviço (DDoS);',
-            'Inserir código malicioso, vírus, scripts ofensivos ou conteúdo ilícito nos formulários ou ambientes conectados;',
-            'Reproduzir, revender ou explorar comercialmente a marca, interface ou ativos do site da Intelektus sem autorização expressa por escrito.',
+            'Utilizar as integrações com Google Sheets, Google Drive, formulários ou automações para fins ilícitos, fraudes, phishing, envio de spam ou violação de direitos de terceiros;',
+            'Inserir ou sincronizar dados pessoais de terceiros em desacordo com a LGPD (Lei nº 13.709/2018) ou sem base legal válida;',
+            'Tentar contornar controles de autenticação OAuth, realizar engenharia reversa abusiva, scraping automatizado excessivo ou ataques de negação de serviço (DDoS);',
+            'Carregar códigos maliciosos, scripts ofensivos ou conteúdo violador de propriedade intelectual em ambientes gerenciados pela Intelektus;',
+            'Reproduzir, clonar ou comercializar a marca e a interface institucional da Intelektus sem autorização prévia por escrito.',
           ].map((rule) => (
             <li key={rule} className="flex items-start gap-2.5 text-zinc-300">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -179,32 +181,27 @@ const Termos: React.FC = () => {
       {/* 7. IA e Automações */}
       <SectionCard id="ia-automacoes" title="7. Funcionalidades com Inteligência Artificial e Automações">
         <p>
-          Aplicações e robôs desenvolvidos com apoio de Inteligência Artificial generativa ou fluxos automatizados funcionam com base em regras de negócio configuradas e modelos probabilísticos. Embora projetados com foco em precisão e segurança operacional:
+          Módulos automatizados e assistentes apoiados por Inteligência Artificial executam regras operacionais configuradas pelo cliente e utilizam modelos probabilísticos. Decisões críticas de ordem jurídica, contábil, médica ou financeira exigem validação humana antes da execução definitiva.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Decisões críticas de natureza jurídica, médica, financeira, trabalhista ou regulatória não devem depender exclusivamente de respostas automatizadas sem revisão humana qualificada;</li>
-          <li>A Intelektus não utiliza dados privados de Contas Google obtidos via OAuth para treinar modelos generalizados de IA/ML, conforme detalhado na{' '}
-            <Link to="/privacidade#ia-privacidade" className="text-[#00F5A0] underline underline-offset-4">
-              Seção 5 da Política de Privacidade
-            </Link>.
-          </li>
-        </ul>
+        <p>
+          Conforme assegurado na{' '}
+          <Link to="/privacidade#ia-privacidade" className="text-[#00F5A0] underline underline-offset-4">
+            Seção 5 da Política de Privacidade
+          </Link>, nenhum dado proveniente de Login Google, Google Sheets ou Google Drive é utilizado para treinar modelos generalizados de IA/ML.
+        </p>
       </SectionCard>
 
       {/* 8. Comercial e SLA */}
-      <SectionCard id="comercial" title="8. Simuladores, Propostas Comerciais e Contratação">
+      <SectionCard id="comercial" title="8. Simuladores, Orçamentos e Contratação">
         <p>
-          Estimativas de economia de horas, retorno sobre investimento (ROI) ou prazos exibidos em calculadoras e páginas de portfólio do site têm caráter meramente ilustrativo e consultivo, baseados em médias históricas de projetos anteriores.
-        </p>
-        <p>
-          Condições comerciais vinculantes — como escopo funcional, prazos de entrega em sprints, valores de investimento, níveis de serviço (SLA) e suporte contínuo — são estabelecidas exclusivamente em proposta formal e contrato específico assinado entre a Intelektus e o cliente contratante.
+          Estimativas de retorno financeiro (ROI) e economia operacional exibidas no site têm finalidade informativa. Obrigações vinculantes de desenvolvimento, cronogramas, valores, suporte e SLA decorrem exclusivamente de proposta e contrato comercial formalmente aceitos entre a <strong>66.546.569 HENRIQUE SOUZA LIMA (INTELEKTUS)</strong> e o contratante.
         </p>
       </SectionCard>
 
       {/* 9. Privacidade */}
       <SectionCard id="privacidade-link" title="9. Privacidade e Proteção de Dados Pessoais">
         <p>
-          O tratamento de dados pessoais realizado no âmbito do site e das aplicações conectadas é regido integralmente pela nossa{' '}
+          O tratamento de dados pessoais no site e no aplicativo <strong>Intelektus</strong> obedece à{' '}
           <Link to="/privacidade" className="font-semibold text-[#00F5A0] underline underline-offset-4">
             Política de Privacidade (/privacidade)
           </Link>
@@ -215,44 +212,49 @@ const Termos: React.FC = () => {
       {/* 10. Garantias e Limitação de Responsabilidade */}
       <SectionCard id="responsabilidade" title="10. Disponibilidade, Garantias e Limitação de Responsabilidade">
         <p>
-          A Intelektus emprega boas práticas de engenharia, monitoramento e redundância para manter o site institucional e os sistemas em nuvem disponíveis e seguros. Contudo, o site institucional é fornecido no estado em que se encontra (<em>&ldquo;as is&rdquo;</em>), podendo passar por janelas de manutenção preventiva ou sofrer interrupções decorrentes de falhas de infraestrutura de telecomunicações, provedores externos ou força maior.
+          Adotamos boas práticas de engenharia, HTTPS e backups gerenciados para manter a disponibilidade e segurança das aplicações. Ainda assim, o site institucional é disponibilizado conforme seu estado atual (<em>&ldquo;as is&rdquo;</em>), sujeito a manutenções programadas ou indisponibilidades externas de operadoras, servidores em nuvem ou APIs terceiras.
         </p>
         <p>
-          Nos limites permitidos pela legislação brasileira, a Intelektus não se responsabiliza por danos indiretos, lucros cessantes ou prejuízos causados por uso indevido das ferramentas pelo usuário, configurações incorretas realizadas de forma autônoma pelo administrador cliente ou comprometimento de credenciais por negligência na guarda de senhas pelo próprio titular.
+          Nos limites da legislação brasileira aplicável, a Intelektus não responde por danos indiretos, lucros cessantes ou falhas decorrentes de configurações incorretas efetuadas pelo próprio Usuário, exclusão acidental de arquivos no Google Drive/Sheets realizada pelo fluxo configurado pelo titular ou descumprimento destes Termos.
         </p>
       </SectionCard>
 
-      {/* 11. Suspensão e Alterações */}
-      <SectionCard id="rescisao-alteracoes" title="11. Suspensão de Acesso, Encerramento e Alteração dos Termos">
+      {/* 11. Suspensão e Atualizações */}
+      <SectionCard id="rescisao-alteracoes" title="11. Suspensão, Encerramento e Atualizações destes Termos">
         <p>
-          Reservamo-nos o direito de suspender ou encerrar o acesso de usuários ou contas que violem estes Termos, utilizem APIs conectadas em desacordo com as regras de uso aceitável ou representem risco à segurança da plataforma e de terceiros.
+          Podemos suspender ou encerrar o acesso de usuários que violem estes Termos, comprometam a segurança da plataforma ou abusem de integrações conectadas. Você pode encerrar seu vínculo a qualquer momento desconectando sua Conta Google e solicitando exclusão de conta para{' '}
+          <a href="mailto:henrique.souza.lima@outlook.com" className="text-[#00F5A0] underline underline-offset-4">
+            henrique.souza.lima@outlook.com
+          </a>.
         </p>
         <p>
-          Estes Termos podem ser atualizados a qualquer tempo para refletir evoluções tecnológicas, novos módulos de software ou alterações legislativas. A data da última revisão estará sempre destacada no topo desta página, e o uso continuado após a publicação caracteriza ciência das condições atualizadas.
+          Estes Termos podem ser atualizados periodicamente, indicando sempre a versão e a data de atualização no topo da página.
         </p>
       </SectionCard>
 
       {/* 12. Foro */}
-      <SectionCard id="foro" title="12. Legislação Aplicável, Canal de Atendimento e Foro">
+      <SectionCard id="foro" title="12. Dados Empresariais, Contato Oficial e Foro">
         <p>
-          Estes Termos de Uso são interpretados e regidos pelas leis da República Federativa do Brasil. Eventuais dúvidas, solicitações contratuais ou comunicações oficiais devem ser encaminhadas para:
+          Estes Termos são regidos pelas leis da República Federativa do Brasil. Canais oficiais de contato e confirmação cadastral:
         </p>
         <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 space-y-1.5 text-sm text-zinc-200">
           <p className="flex items-center gap-2 font-semibold text-white">
             <CheckCircle2 className="h-4 w-4 text-[#00F5A0]" />
-            Intelektus Soluções Tecnológicas
+            66.546.569 HENRIQUE SOUZA LIMA (Nome Fantasia: INTELEKTUS)
           </p>
+          <p><strong>CNPJ:</strong> 66.546.569/0001-65</p>
+          <p><strong>Aplicativo:</strong> Intelektus (https://www.intelektus.com.br)</p>
           <p>
-            <strong>E-mail:</strong>{' '}
+            <strong>E-mail Oficial:</strong>{' '}
             <a href="mailto:henrique.souza.lima@outlook.com" className="text-[#00F5A0] underline underline-offset-4">
               henrique.souza.lima@outlook.com
             </a>
           </p>
           <p><strong>WhatsApp Corporativo:</strong> +55 (71) 99908-8651</p>
-          <p><strong>Cidade / UF:</strong> Salvador, Bahia — Brasil</p>
+          <p><strong>Sede:</strong> Salvador, Bahia — Brasil</p>
         </div>
         <p>
-          Fica eleito o Foro da Comarca de Salvador, Estado da Bahia, com renúncia a qualquer outro, por mais privilegiado que seja, para resolver disputas oriundas destes Termos, salvo disposição legal imperativa em sentido diverso.
+          Fica eleito o Foro da Comarca de Salvador, Estado da Bahia, com exclusão de qualquer outro, por mais privilegiado que seja, para dirimir litígios decorrentes destes Termos, ressalvadas as competências legais imperativas.
         </p>
       </SectionCard>
     </LegalLayout>

@@ -162,7 +162,9 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 md:flex-row">
           <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
-            <p className="text-xs text-zinc-500 font-mono">© {new Date().getFullYear()} Intelektus. Todos os direitos reservados. Código 100% proprietário.</p>
+            <p className="text-xs text-zinc-500 font-mono">
+              © {new Date().getFullYear()} Intelektus · 66.546.569 HENRIQUE SOUZA LIMA · CNPJ 66.546.569/0001-65. Todos os direitos reservados.
+            </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-zinc-400 md:justify-start">
               <Link to="/privacidade" className="underline underline-offset-4 transition-colors hover:text-[#00F5A0]">
                 Política de Privacidade
