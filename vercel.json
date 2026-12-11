@@ -1,7 +1,41 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!jogo/).*)",
+      "source": "/privacidade/",
+      "destination": "/privacidade"
+    },
+    {
+      "source": "/politica-de-privacidade",
+      "destination": "/privacidade"
+    },
+    {
+      "source": "/politica-de-privacidade/",
+      "destination": "/privacidade"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacidade"
+    },
+    {
+      "source": "/termos/",
+      "destination": "/termos"
+    },
+    {
+      "source": "/termos-de-uso",
+      "destination": "/termos"
+    },
+    {
+      "source": "/termos-de-uso/",
+      "destination": "/termos"
+    },
+    {
+      "source": "/terms",
+      "destination": "/termos"
+    },
+    {
+      "source": "/((?!jogo/|privacidade$|privacidade/|privacidade\\.html$|termos$|termos/|termos\\.html$).*)",
       "destination": "/index.html"
     }
   ]

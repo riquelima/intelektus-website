@@ -22,6 +22,21 @@ function jogoEstatico(): Plugin {
         next();
       });
     },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url || "";
+        const [caminho, query] = url.split("?");
+        const qs = query ? `?${query}` : "";
+        if (caminho === "/jogo" || caminho === "/jogo/") {
+          req.url = `/jogo/index.html${qs}`;
+        } else if (caminho === "/privacidade" || caminho === "/privacidade/" || caminho === "/politica-de-privacidade" || caminho === "/privacy") {
+          req.url = `/privacidade.html${qs}`;
+        } else if (caminho === "/termos" || caminho === "/termos/" || caminho === "/termos-de-uso" || caminho === "/terms") {
+          req.url = `/termos.html${qs}`;
+        }
+        next();
+      });
+    },
   };
 }
 

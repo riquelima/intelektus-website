@@ -1,16 +1,19 @@
+import { Link } from 'react-router-dom';
 import { Instagram, Linkedin, ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navLinks = [
-  { label: 'Soluções',         href: '#solucoes' },
-  { label: 'Simulador ROI',    href: '#calculadora-roi' },
-  { label: 'Projetos',         href: '#projects' },
-  { label: 'Cases',            href: '#cases' },
-  { label: 'Segmentos',        href: '#segments' },
-  { label: 'Como Trabalhamos', href: '#como-trabalhamos' },
-  { label: 'Quem Somos',       href: '#quem-somos' },
-  { label: 'Contato',          href: '#contato' },
-  { label: 'Jogo',             href: '/jogo/' },
+  { label: 'Soluções',               href: '#solucoes' },
+  { label: 'Simulador ROI',          href: '#calculadora-roi' },
+  { label: 'Projetos',               href: '#projects' },
+  { label: 'Cases',                  href: '#cases' },
+  { label: 'Segmentos',              href: '#segments' },
+  { label: 'Como Trabalhamos',       href: '#como-trabalhamos' },
+  { label: 'Quem Somos',             href: '#quem-somos' },
+  { label: 'Contato',                href: '#contato' },
+  { label: 'Jogo',                   href: '/jogo/', external: true },
+  { label: 'Política de Privacidade', href: '/privacidade', internal: true },
+  { label: 'Termos de Uso',          href: '/termos', internal: true },
 ];
 
 const solutions = [
@@ -24,11 +27,15 @@ const solutions = [
 
 const Footer = () => {
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    // links internos rolam a página; /jogo/ é outra rota e segue o navegador
+    // links internos rolam na home; em subpáginas retornam à home com a âncora
     if (!href.startsWith('#')) return;
     e.preventDefault();
     const el = document.querySelector(href);
-    if (el) window.scrollTo({ top: (el as HTMLElement).offsetTop - 80, behavior: 'smooth' });
+    if (el) {
+      window.scrollTo({ top: (el as HTMLElement).offsetTop - 80, behavior: 'smooth' });
+    } else {
+      window.location.href = `/${href}`;
+    }
   };
 
   return (
@@ -114,15 +121,24 @@ const Footer = () => {
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => scrollTo(e, link.href)}
-                    target={link.href.startsWith('#') ? undefined : '_blank'}
-                    rel={link.href.startsWith('#') ? undefined : 'noopener noreferrer'}
-                    className="text-sm text-zinc-400 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
+                  {link.internal ? (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-zinc-400 transition-colors hover:text-[#00F5A0]"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      onClick={(e) => scrollTo(e, link.href)}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      className="text-sm text-zinc-400 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -145,7 +161,18 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 md:flex-row">
-          <p className="text-xs text-zinc-500 font-mono">© {new Date().getFullYear()} Intelektus. Todos os direitos reservados. Código 100% proprietário.</p>
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
+            <p className="text-xs text-zinc-500 font-mono">© {new Date().getFullYear()} Intelektus. Todos os direitos reservados. Código 100% proprietário.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-zinc-400 md:justify-start">
+              <Link to="/privacidade" className="underline underline-offset-4 transition-colors hover:text-[#00F5A0]">
+                Política de Privacidade
+              </Link>
+              <span aria-hidden="true" className="text-zinc-600">·</span>
+              <Link to="/termos" className="underline underline-offset-4 transition-colors hover:text-[#C4B5FD]">
+                Termos de Uso
+              </Link>
+            </div>
+          </div>
           <div className="flex items-center gap-6">
             <p className="text-xs text-zinc-500">Engenharia de precisão em Salvador, Bahia</p>
             <Button variant="ghost" size="sm" className="h-8 w-8 p-0 opacity-20 hover:opacity-100 transition-opacity" title="Login Administrativo" onClick={() => window.location.href = '/login'}>

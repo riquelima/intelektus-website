@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -224,6 +225,17 @@ const ContactSection = () => {
                     </span>
                   )}
                 </Button>
+
+                <p className="pt-1 text-center text-xs leading-relaxed text-zinc-400">
+                  Ao enviar este formulário, você declara estar ciente de nossa{' '}
+                  <Link to="/privacidade" className="text-[#00F5A0] underline underline-offset-4 hover:text-white">
+                    Política de Privacidade
+                  </Link>{' '}
+                  e dos{' '}
+                  <Link to="/termos" className="text-[#C4B5FD] underline underline-offset-4 hover:text-white">
+                    Termos de Uso
+                  </Link>.
+                </p>
               </form>
             </div>
           </div>
